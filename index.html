@@ -21,7 +21,7 @@
 <section id="built"><div class="eyebrow">Built Different by Classiiee Cookiiee</div><h2>Learn. Source. Build. Own.</h2><p>Practical educational resources designed to help aspiring entrepreneurs and everyday wealth builders take informed action.</p><div class="grid"><article class="tile"><h3>Business manuals &amp; ebooks</h3><p>Step-by-step education for business, finance, real estate and digital publishing.</p></article><article class="tile"><h3>Vendor directories</h3><p>Explore sourcing and business opportunities with the Ultimate Vendor Master Guide.</p></article><article class="tile"><h3>Worksheets &amp; templates</h3><p>Turn knowledge into action with planners, journals and practical business tools.</p></article></div><p class="small">Product previews only. Final catalog and pricing are subject to founder approval.</p></section>
 <section id="lifestyle"><div class="eyebrow">Luxury Lifestyle</div><h2>Style with intention.</h2><p>Timeless fashion and accessories for women and men. Our retail collections will arrive in a future phase.</p></section>
 <section id="music"><div class="eyebrow">Classiiee Cookiiee Music</div><h2>Roots &amp; Royalty</h2><p>Music celebrating culture, confidence, family, faith and purpose. Release details and official listening links will be announced when approved.</p></section>
-<section id="waitlist" class="signup"><div class="eyebrow">You belong here</div><h2>Be part of our beginning.</h2><p>Receive launch news, educational product announcements and exclusive offers. We celebrate you each time you shop with us.</p><p>Planned rewards: 5% customer discounts and 10% verified referral discounts, subject to final program terms.</p><form id="signup"><fieldset disabled id="signupFields" style="border:0;padding:0;margin:0"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><label class="consent"><input type="checkbox" name="consent" required> I agree to receive marketing emails from Classiiee Cookiiee. I can unsubscribe at any time.</label><button type="submit">Join the waiting list</button></fieldset><p id="signupStatus" class="status" role="status">Preview only: registration is disabled until the secure email service and privacy notice are approved.</p></form></section>
+<section id="waitlist" class="signup"><div class="eyebrow">You belong here</div><h2>Be part of our beginning.</h2><p>Receive launch news, educational product announcements and exclusive offers. We celebrate you each time you shop with us.</p><p>Planned rewards: 5% customer discounts and 10% verified referral discounts, subject to final program terms.</p><form id="signup"><fieldset disabled id="signupFields" style="border:0;padding:0;margin:0"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><label class="consent"><input type="checkbox" name="consent" required> I agree to receive marketing emails from Classiiee Cookiiee. I can unsubscribe at any time.</label><button type="submit">Join the waiting list</button></fieldset><p id="signupStatus" class="status" role="status">Preview only: Klaviyo registration integration is prepared; registration remains disabled pending privacy approval and testing.</p></form></section>
 <section><div class="eyebrow">Faith · Gratitude · Action</div><h2>Built for generations.</h2><p>Commit your work to the Lord, and your plans will be established. — Proverbs 16:3 (paraphrase)</p><p>We believe in purposeful work, responsible stewardship and creating opportunities that last beyond ourselves.</p></section>
 </main>
 <footer><strong>Classiiee Cookiiee</strong><p>An Elevated Lifestyle. A Built Different Legacy.</p><p>Customer inquiries: <a href="mailto:classiieecookiiee@gmail.com">classiieecookiiee@gmail.com</a></p><p class="small">Development preview · No purchases or personal information collected.</p><small>Copyright © 2026 Classiiee Cookiiee. All rights reserved.</small></footer>
@@ -29,6 +29,24 @@
 <script>
 const launch=Date.parse('2027-11-29T00:00:00-07:00');
 function tick(){let s=Math.max(0,Math.floor((launch-Date.now())/1000));for(const [id,n] of [['days',Math.floor(s/86400)],['hours',Math.floor(s/3600)%24],['minutes',Math.floor(s/60)%60],['seconds',s%60]])document.getElementById(id).textContent=String(n).padStart(2,'0');}tick();setInterval(tick,1000);
-const trigger=document.getElementById('aura'),panel=document.getElementById('auraPanel'),close=document.getElementById('closeAura');function hide(){panel.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.focus()}trigger.addEventListener('click',()=>{if(!panel.hidden){hide();return}panel.hidden=false;trigger.setAttribute('aria-expanded','true');close.focus()});close.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)hide()});document.getElementById('signup').addEventListener('submit',e=>e.preventDefault());
+const trigger=document.getElementById('aura'),panel=document.getElementById('auraPanel'),close=document.getElementById('closeAura');function hide(){panel.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.focus()}trigger.addEventListener('click',()=>{if(!panel.hidden){hide();return}panel.hidden=false;trigger.setAttribute('aria-expanded','true');close.focus()});close.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)hide()});// Keep disabled until privacy notice, deployment and end-to-end testing are approved.
+const registrationEnabled=false;
+const signup=document.getElementById('signup'), fields=document.getElementById('signupFields'), status=document.getElementById('signupStatus');
+fields.disabled=!registrationEnabled;
+signup.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!registrationEnabled||!signup.reportValidity())return;
+ const email=document.getElementById('email').value.trim();
+ fields.disabled=true;status.textContent='Submitting your request…';
+ try{
+ const response=await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=XEMjRK',{
+ method:'POST',headers:{'Content-Type':'application/json','revision':'2025-01-15'},
+ body:JSON.stringify({data:{type:'subscription',attributes:{profile:{data:{type:'profile',attributes:{email,subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}}}}},custom_source:'Website VIP prelaunch'},relationships:{list:{data:{type:'list',id:'WAXvhw'}}}}})
+ });
+ if(!response.ok)throw new Error('Subscription request failed');
+ signup.reset();status.textContent='Thank you. Please check your inbox for confirmation instructions.';
+ }catch{status.textContent='We could not submit your request. Please try again later.';}
+ finally{fields.disabled=!registrationEnabled;}
+});
 </script>
 </body></html>
