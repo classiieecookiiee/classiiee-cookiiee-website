@@ -23,7 +23,9 @@
     ],
     "vars": {
       "APP_ENV": "preview",
-      "CHECKOUT_ENABLED": "false"
+      "CHECKOUT_ENABLED": "false",
+      "AUTH_ENABLED": "false",
+      "SANDBOX_CHECKOUT_ENABLED": "false"
     }
   }
 }

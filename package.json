@@ -1,0 +1,11 @@
+{
+  "name": "classiiee-cookiiee-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test backend/worker.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.135.0"
+  }
+}
