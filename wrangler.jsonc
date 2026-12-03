@@ -1,8 +1,18 @@
 {
   "name": "classiiee-cookiiee-website",
   "compatibility_date": "2026-11-13",
+  "main": "backend/worker.mjs",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
-  "previews": {}
+  "previews": {
+    "r2_buckets": [
+      {
+        "binding": "DIGITAL_PRODUCTS",
+        "bucket_name": "classiiee-cookiiee-digital-products"
+      }
+    ]
+  }
 }
