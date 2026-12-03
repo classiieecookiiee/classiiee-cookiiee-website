@@ -1,0 +1,27 @@
+{
+  "name": "classiiee-cookiiee-dev-api",
+  "main": "backend/worker.mjs",
+  "compatibility_date": "2026-11-13",
+  "keep_vars": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "CUSTOMER_DB",
+      "database_name": "classiiee-cookiiee-dev",
+      "database_id": "f8d8f197-539d-4507-8daa-6d0c7d424628"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "preview",
+    "APP_ORIGIN": "https://classiiee-cookiiee-dev-api.classiieecookiiee.workers.dev",
+    "CHECKOUT_ENABLED": "false",
+    "AUTH_ENABLED": "false",
+    "SANDBOX_CHECKOUT_ENABLED": "false",
+    "DOWNLOADS_ENABLED": "false",
+    "TEST_DOWNLOADS_ENABLED": "false"
+  }
+}
