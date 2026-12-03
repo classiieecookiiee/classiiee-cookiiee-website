@@ -21,10 +21,21 @@ export default {async fetch(req,env){
   try{limit=await env.CUSTOMER_DB.prepare("INSERT INTO auth_limits(key,bucket,count) VALUES(?,?,1) ON CONFLICT(key,bucket) DO UPDATE SET count=count+1 RETURNING count").bind("dev-paypal-health",bucket).first();}
   catch{return diagnostic("database rate limiter failed");}
   if(!limit||limit.count>3)return diagnostic("rate limited",429);
+  let authorization;
+  try{
+   const id=env.PAYPAL_SANDBOX_CLIENT_ID,secret=env.PAYPAL_SANDBOX_SECRET;
+   if(typeof id!=="string"||typeof secret!=="string"||!/^[!-~]+$/.test(id)||!/^[!-~]+$/.test(secret)||id.includes(":"))return diagnostic("sandbox credential format invalid");
+   authorization="Basic "+btoa(id+":"+secret);
+  }catch{return diagnostic("sandbox credential encoding failed");}
   let response;
-  try{response=await fetch("https://api-m.sandbox.paypal.com/v1/oauth2/token",{method:"POST",redirect:"error",headers:{Authorization:"Basic "+btoa(env.PAYPAL_SANDBOX_CLIENT_ID+":"+env.PAYPAL_SANDBOX_SECRET),"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=client_credentials"});}
-  catch{return diagnostic("sandbox connection failed");}
-  if(!response.ok)return diagnostic("sandbox authentication failed",503,{upstreamStatus:response.status});
+  try{response=await fetch("https://api-m.sandbox.paypal.com/v1/oauth2/token",{method:"POST",redirect:"manual",headers:{Authorization:authorization,"Content-Type":"application/x-www-form-urlencoded","Accept":"application/json"},body:"grant_type=client_credentials",signal:AbortSignal.timeout(15000)});}
+  catch(e){
+   const name=e?.name;
+   const category=name==="TimeoutError"||name==="AbortError"?"timeout":name==="TypeError"?"request or network error":"unexpected runtime error";
+   return diagnostic("sandbox transport failed: "+category);
+  }
+  if(response.status>=300&&response.status<400)return diagnostic("sandbox unexpected redirect",503,{upstreamStatus:response.status});
+  if(!response.ok)return diagnostic(response.status===401||response.status===403?"sandbox authentication rejected":response.status===429?"sandbox upstream rate limited":"sandbox upstream HTTP error",503,{upstreamStatus:response.status});
   let token;
   try{token=await response.json();}catch{return diagnostic("sandbox response invalid");}
   if(!token.access_token)return diagnostic("sandbox token missing");
