@@ -24,5 +24,9 @@
     "SANDBOX_CHECKOUT_ENABLED": "false",
     "DOWNLOADS_ENABLED": "false",
     "TEST_DOWNLOADS_ENABLED": "false"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
   }
 }
