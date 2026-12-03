@@ -1,3 +1,4 @@
+// Isolated development deployment; real commerce remains disabled.
 {
   "name": "classiiee-cookiiee-dev-api",
   "main": "backend/worker.mjs",
