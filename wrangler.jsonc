@@ -13,6 +13,17 @@
         "binding": "DIGITAL_PRODUCTS",
         "bucket_name": "classiiee-cookiiee-digital-products"
       }
-    ]
+    ],
+    "d1_databases": [
+      {
+        "binding": "CUSTOMER_DB",
+        "database_name": "classiiee-cookiiee-dev",
+        "database_id": "f8d8f197-539d-4507-8daa-6d0c7d424628"
+      }
+    ],
+    "vars": {
+      "APP_ENV": "preview",
+      "CHECKOUT_ENABLED": "false"
+    }
   }
 }
