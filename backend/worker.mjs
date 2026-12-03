@@ -14,14 +14,22 @@ export default {async fetch(req,env){
  if(path==="/api/catalog"&&method==="GET")return json(publicCatalog);
  if(path==="/api/dev/paypal-health"&&method==="GET"){
   if(url.hostname!=="classiiee-cookiiee-dev-api.classiieecookiiee.workers.dev"||env.APP_ENV!=="preview"||env.CHECKOUT_ENABLED!=="false"||env.SANDBOX_CHECKOUT_ENABLED!=="false"||!req.headers.get("Cf-Access-Jwt-Assertion"))return json({error:"Unavailable."},404);
-  if(!env.PAYPAL_SANDBOX_CLIENT_ID||!env.PAYPAL_SANDBOX_SECRET||!env.PAYPAL_SANDBOX_MERCHANT_ID||!env.CUSTOMER_DB)return json({sandbox:"configuration incomplete"},503);
+  const diagnostic=(stage,status=503,detail={})=>{console.warn(JSON.stringify({event:"sandbox-health",stage,...detail}));return json({sandbox:stage,commerce:"disabled"},status);};
+  if(!env.PAYPAL_SANDBOX_CLIENT_ID||!env.PAYPAL_SANDBOX_SECRET||!env.PAYPAL_SANDBOX_MERCHANT_ID||!env.CUSTOMER_DB)return diagnostic("configuration incomplete");
   const bucket=Math.floor(Date.now()/60000);
-  const limit=await env.CUSTOMER_DB.prepare("INSERT INTO auth_limits(key,bucket,count) VALUES(?,?,1) ON CONFLICT(key,bucket) DO UPDATE SET count=count+1 RETURNING count").bind("dev-paypal-health",bucket).first();
-  if(!limit||limit.count>3)return json({error:"Retry in one minute."},429);
-  const response=await fetch("https://api-m.sandbox.paypal.com/v1/oauth2/token",{method:"POST",redirect:"error",headers:{Authorization:"Basic "+btoa(env.PAYPAL_SANDBOX_CLIENT_ID+":"+env.PAYPAL_SANDBOX_SECRET),"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=client_credentials"});
-  if(!response.ok)return json({sandbox:"authentication failed",commerce:"disabled"},503);
-  const token=await response.json();
-  return token.access_token?json({sandbox:"authenticated",commerce:"disabled",ordersCreated:0}):json({sandbox:"authentication failed"},503);
+  let limit;
+  try{limit=await env.CUSTOMER_DB.prepare("INSERT INTO auth_limits(key,bucket,count) VALUES(?,?,1) ON CONFLICT(key,bucket) DO UPDATE SET count=count+1 RETURNING count").bind("dev-paypal-health",bucket).first();}
+  catch{return diagnostic("database rate limiter failed");}
+  if(!limit||limit.count>3)return diagnostic("rate limited",429);
+  let response;
+  try{response=await fetch("https://api-m.sandbox.paypal.com/v1/oauth2/token",{method:"POST",redirect:"error",headers:{Authorization:"Basic "+btoa(env.PAYPAL_SANDBOX_CLIENT_ID+":"+env.PAYPAL_SANDBOX_SECRET),"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=client_credentials"});}
+  catch{return diagnostic("sandbox connection failed");}
+  if(!response.ok)return diagnostic("sandbox authentication failed",503,{upstreamStatus:response.status});
+  let token;
+  try{token=await response.json();}catch{return diagnostic("sandbox response invalid");}
+  if(!token.access_token)return diagnostic("sandbox token missing");
+  console.info(JSON.stringify({event:"sandbox-health",stage:"authenticated"}));
+  return json({sandbox:"authenticated",commerce:"disabled",ordersCreated:0});
  }
  if(path.startsWith("/api/")&&method==="POST"){
   if(req.headers.get("Origin")!==url.origin)return json({error:"Invalid origin."},403);
