@@ -1,0 +1,122 @@
+[
+  {
+    "id": "millionaire-by-design",
+    "title": "Millionaire by Design",
+    "priceCents": 9900,
+    "ready": true
+  },
+  {
+    "id": "millionaire-by-design-workbook",
+    "title": "Millionaire by Design — Companion Workbook",
+    "priceCents": 7499,
+    "ready": true
+  },
+  {
+    "id": "manifest-different",
+    "title": "Manifest Different",
+    "priceCents": 9900,
+    "ready": true
+  },
+  {
+    "id": "manifest-different-workbook",
+    "title": "Manifest Different — Companion Workbook",
+    "priceCents": 7499,
+    "ready": true
+  },
+  {
+    "id": "ownership-structures",
+    "title": "Business Ownership Structures Guide",
+    "priceCents": 9900,
+    "ready": false
+  },
+  {
+    "id": "ownership-structures-workbook",
+    "title": "Business Ownership Structures Guide — Companion Workbook",
+    "priceCents": 7499,
+    "ready": false
+  },
+  {
+    "id": "finance",
+    "title": "Finance, Investment & Management",
+    "priceCents": 19900,
+    "ready": false
+  },
+  {
+    "id": "finance-workbook",
+    "title": "Finance, Investment & Management — Companion Workbook",
+    "priceCents": 7499,
+    "ready": false
+  },
+  {
+    "id": "contracts",
+    "title": "Build the Company That Wins the Contracts",
+    "priceCents": 19900,
+    "ready": true
+  },
+  {
+    "id": "contracts-workbook",
+    "title": "Build the Company That Wins the Contracts — Companion Workbook",
+    "priceCents": 7499,
+    "ready": true
+  },
+  {
+    "id": "healthcare",
+    "title": "Health Care Blueprint",
+    "priceCents": 19900,
+    "ready": true
+  },
+  {
+    "id": "healthcare-workbook",
+    "title": "Health Care Blueprint — Companion Workbook",
+    "priceCents": 7499,
+    "ready": true
+  },
+  {
+    "id": "real-estate",
+    "title": "Own the Ground — Real Estate",
+    "priceCents": 19900,
+    "ready": true
+  },
+  {
+    "id": "real-estate-workbook",
+    "title": "Own the Ground — Real Estate — Companion Workbook",
+    "priceCents": 7499,
+    "ready": true
+  },
+  {
+    "id": "vendors",
+    "title": "Ultimate Vendors Guide",
+    "priceCents": 19900,
+    "ready": true
+  },
+  {
+    "id": "vendors-workbook",
+    "title": "Ultimate Vendors Guide — Companion Workbook",
+    "priceCents": 7499,
+    "ready": true
+  },
+  {
+    "id": "counsel",
+    "title": "The Counsel Empire",
+    "priceCents": 19900,
+    "ready": true
+  },
+  {
+    "id": "counsel-workbook",
+    "title": "The Counsel Empire — Companion Workbook",
+    "priceCents": 7499,
+    "ready": true
+  },
+  {
+    "id": "tech",
+    "title": "The Tech Empire",
+    "priceCents": 19900,
+    "ready": true
+  },
+  {
+    "id": "tech-workbook",
+    "title": "The Tech Empire — Companion Workbook",
+    "priceCents": 7499,
+    "ready": true
+  }
+]
