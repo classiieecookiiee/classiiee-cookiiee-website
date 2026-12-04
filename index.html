@@ -3,62 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Classiiee Cookiiee | Built Different</title>
-<style>
-:root{
---blue:#033BF1;
---purple:#280137;
---gold:#FFBC00;
---rose:#B76E79;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:white;color:#010203;font-family:Arial,sans-serif}
-header{text-align:center;background:white;padding:22px 15px}
-.topbar{background:#091b81;color:white;text-align:center;padding:10px;font-size:12px}
-.logo{font-family:Georgia,serif;font-style:italic;font-size:clamp(30px,6vw,48px);color:var(--purple)}
-.tagline{font-size:10px;letter-spacing:3px;margin:10px 0}
-nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:15px;border-top:1px solid #eee}
-nav a{color:var(--purple);font-size:14px;text-decoration:none;font-weight:bold}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(125deg,#e7ddff,#fff8f3,#f8e5ef);border-bottom:2px solid var(--gold)}
-h1,h2,h3{font-family:Georgia,serif}
-h1{font-size:clamp(40px,7vw,80px);margin:15px 0;color:var(--purple)}
-h2{color:var(--purple);font-size:32px}
-.eyebrow{letter-spacing:5px;font-size:12px;font-weight:bold}
-.hero p{max-width:550px;margin:20px auto;line-height:1.7}
-button,.btn{background:var(--blue);color:white;border:1px solid var(--gold);padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;font:inherit}
-.features{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;padding:25px;font-size:12px;font-weight:bold;color:var(--purple);border-bottom:1px solid #eee}
-section{padding:40px 22px;max-width:1250px;margin:auto}
-.featured{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:35px;background:#fcf7fb}
-.book{background:linear-gradient(135deg,#fff,#e8c8ef);border-left:18px solid var(--purple);box-shadow:8px 12px 22px #0003;padding:45px 20px;text-align:center;max-width:320px;margin:auto;color:var(--purple)}
-.book h2{font-size:36px}
-.price{font: bold 38px Georgia;color:var(--purple)}
-.collections{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{border:1px solid #dfc3bf;border-radius:12px;text-align:center;padding:25px 15px;background:linear-gradient(#f9effa,white)}
-.card h3{font-size:23px;color:var(--purple)}
-.card p{line-height:1.5}
-.center{text-align:center}
-footer{background:var(--purple);color:white;text-align:center;padding:35px 20px;line-height:1.7}
-#aura-launch{position:fixed;bottom:20px;right:20px;background:var(--purple);border:2px solid var(--gold);z-index:20}
-#aura{position:fixed;bottom:85px;right:15px;width:min(340px,calc(100vw - 30px));background:white;border:1px solid var(--gold);border-radius:15px;box-shadow:0 10px 40px #0003;overflow:hidden;z-index:30}
-[hidden]{display:none!important}
-.chathead{background:var(--purple);color:white;padding:15px;display:flex;align-items:center;justify-content:space-between}
-.chathead button{background:transparent;border:0;padding:5px 12px;font-size:22px}
-#messages{height:200px;overflow:auto;padding:15px;font-size:14px;line-height:1.5}
-.chatform{display:flex;padding:10px;gap:5px}
-.chatform input{width:100%;min-width:0;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:16px}
-.chatform button{padding:10px}
-#cart{position:fixed;top:15px;right:15px;background:white;padding:25px;border:1px solid var(--gold);border-radius:12px;box-shadow:0 5px 30px #0003;width:min(350px,calc(100% - 30px));z-index:40}
-@media(max-width:700px){
-.featured{grid-template-columns:1fr}
-.collections{grid-template-columns:repeat(2,1fr)}
-.hero{padding:45px 15px}
-nav{gap:14px}
-}
-@media(max-width:370px){
-.collections{grid-template-columns:1fr}
-}
-</style>
+<title>Home | Classiiee Cookiiee</title>
+<link rel="stylesheet" href="/storefront.css">
+<script defer src="/storefront.js"></script>
+<script>
+const previousSections = {"#built":"/built-different/","#shop":"/shop/","#music":"/music/","#about":"/about/","#support":"/support/","#cart":"/cart/"};
+const destination = previousSections[location.hash];
+if (destination) location.replace(destination + location.search);
+</script>
 </head>
 <body>
 <div class="topbar">
@@ -70,102 +22,26 @@ An Elevated Lifestyle. A Built Different Legacy.
 <div class="tagline">
 LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 </div>
-<nav>
-<a href="#">Home</a>
-<a href="#built">Built Different</a>
-<a href="#shop">Shop</a>
-<a href="#music">Music</a>
-<a href="#about">About</a>
-<a href="#support">Support</a>
-<a href="#cart" onclick="openCart();return false">
-Cart (<span id="count">0</span>)
-</a>
+<nav aria-label="Main navigation">
+<a href="/" aria-current="page">Home</a>
+<a href="/built-different/">Built Different</a>
+<a href="/shop/">Shop</a>
+<a href="/music/">Music</a>
+<a href="/about/">About</a>
+<a href="/support/">Support</a>
+<a href="/cart/">Cart (<span id="count">0</span>)</a>
 </nav>
 </header>
 
 <main>
-<div class="hero" id="built">
-<div class="eyebrow">CLASSIIEE COOKIIEE</div>
-<h1>BUILT DIFFERENT</h1>
-<div class="eyebrow">LEARN | SOURCE | BUILD | OWN</div>
-<p>Premium vendor guides, business manuals and entrepreneur resources to help you start, grow and scale your business.</p>
-<a class="btn" href="#shop">Explore Built Different</a>
+<div class="hero">
+<h1>Culture, Love &amp; Learning</h1>
+<p>Sometimes a family history lesson starts with a song at a reunion. Somebody turns it up, an auntie tells you who used to dance to it, and suddenly you know a little more about where you come from.</p>
+<p>That’s the spirit of Classiiee Cookiiee. We make room for the stories our elders carry, the love we show by teaching each other, and the things we’re still learning for ourselves.</p>
 </div>
-
-<div class="features">
-<span>DIGITAL RESOURCES</span>
-<span>VENDOR SOURCING</span>
-<span>BUSINESS EDUCATION</span>
-<span>LUXURY FASHION</span>
-</div>
-
-<section class="featured">
-<div class="book">
-<div class="logo" style="font-size:24px">
-Classiiee Cookiiee
-</div>
-<h3>BUILT DIFFERENT</h3>
-<p>THE ULTIMATE</p>
-<h2>VENDOR MASTER GUIDE</h2>
-<p>LEARN. SOURCE. BUILD. OWN.</p>
-</div>
-<div>
-<div class="eyebrow">FEATURED DIGITAL RESOURCE</div>
-<h2>The Ultimate Vendor Master Guide</h2>
-<p>Your resource for exploring business opportunities in fashion, beauty, accessories and more.</p>
-<ul style="line-height:1.9">
-<li>Hair, wigs and beauty</li>
-<li>Luxury apparel for women and men</li>
-<li>Footwear and handbags</li>
-<li>Jewelry and accessories</li>
-<li>Skincare and fragrance</li>
-</ul>
-<div class="price">$149.99</div>
-<p>Preview pricing — not currently for sale.</p>
-<button onclick="addCart()">Add to demo cart</button>
-</div>
-</section>
-
-<section id="shop">
-<h2 class="center">Shop Our Collections</h2>
-<div class="collections">
-<article class="card">
-<h3>Vendor Directories</h3>
-<p>Sourcing resources for your business.</p>
-<a href="#built" class="btn">Explore</a>
-</article>
-<article class="card">
-<h3>Business Manuals</h3>
-<p>Step-by-step business education.</p>
-<a href="#about" class="btn">Explore</a>
-</article>
-<article class="card">
-<h3>Entrepreneur Guides</h3>
-<p>Business planning and growth strategies.</p>
-<a href="#about" class="btn">Explore</a>
-</article>
-<article class="card">
-<h3>Luxury Fashion</h3>
-<p>Style inspiration for women and men.</p>
-<button onclick="alert('Fashion collection coming soon.')">Explore</button>
-</article>
-</div>
-</section>
-
-<section id="music" class="center" aria-labelledby="music-heading">
-<h2 id="music-heading">Classiiee Cookiiee Music</h2>
-<h3>Roots &amp; Royalty</h3>
-<p>Coming soon. Southern rhythms, family stories, and songs of faith for the ride home or the next family reunion.</p>
-</section>
-<section id="about" class="center">
-<h2>Built for Your Legacy</h2>
-<p>Classiiee Cookiiee brings together luxury, education, entrepreneurship and ownership. Our mission is to empower individuals to build businesses and create lasting opportunities.</p>
-</section>
-
-<section id="support" class="center">
-<h2>Meet AURA</h2>
-<p>Your Classiiee Cookiiee digital concierge.</p>
-<button onclick="openAura()">Chat with AURA</button>
+<section class="center" aria-labelledby="conversation">
+<h2 id="conversation">A question for your family table</h2>
+<p>Who taught you something you still use today? Ask someone you love, then share your own answer.</p>
 </section>
 </main>
 
@@ -194,61 +70,6 @@ Chat with AURA
 </form>
 </div>
 
-<div id="cart" hidden>
-<h2>Your Shopping Cart</h2>
-<p id="cartText">Your cart is empty.</p>
-<p>Demo only. Payments are not enabled.</p>
-<button onclick="clearCart()">Clear cart</button>
-<button onclick="document.getElementById('cart').hidden=true">Close</button>
-</div>
 
-<script>
-let count=0;
-function openAura(){
-document.getElementById('aura').hidden=false;
-}
-function closeAura(){
-document.getElementById('aura').hidden=true;
-}
-function openCart(){
-document.getElementById('cart').hidden=false;
-}
-function addCart(){
-count=1;
-document.getElementById('count').textContent=count;
-document.getElementById('cartText').textContent=
-'Ultimate Vendor Master Guide - $149.99';
-openCart();
-}
-function clearCart(){
-count=0;
-document.getElementById('count').textContent=0;
-document.getElementById('cartText').textContent=
-'Your cart is empty.';
-}
-function sendMessage(event){
-event.preventDefault();
-const input=document.getElementById('message');
-const message=input.value.trim();
-if(!message)return;
-const messages=document.getElementById('messages');
-const user=document.createElement('p');
-user.textContent='You: '+message;
-messages.appendChild(user);
-let reply='Our website is currently in preview. Additional services will be available at launch.';
-if(/vendor|guide/i.test(message)){
-reply='Explore the Built Different collection for vendor guides and business resources.';
-}else if(/price|payment|buy/i.test(message)){
-reply='Product prices are for demonstration. Live checkout is not enabled.';
-}else if(/fashion|style/i.test(message)){
-reply='Our luxury fashion collection is coming soon.';
-}
-const response=document.createElement('p');
-response.textContent='AURA: '+reply;
-messages.appendChild(response);
-input.value='';
-messages.scrollTop=messages.scrollHeight;
-}
-</script>
 </body>
 </html>
