@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Your Manual | Built Different</title>
+<link rel="stylesheet" href="/storefront.css">
+<script defer src="/storefront.js"></script>
+<style>
+.worksheet-preview{margin:1rem 0;border:1px solid #dfc3bf;border-radius:.5rem;padding:0 1rem}
+.worksheet-preview summary{padding:1rem 0;cursor:pointer;color:var(--purple);font-weight:bold}
+.worksheet-preview fieldset{margin:1rem 0;border:0;padding:0}
+.worksheet-preview legend{font-weight:bold}
+.worksheet-preview label{display:block;margin:.75rem 0}
+.worksheet-preview input{display:block;width:100%;max-width:42rem;margin-top:.3rem;padding:.6rem;border:1px solid #837983;border-radius:.25rem;font:inherit}
+</style>
+<style>.manual-quiz{max-width:48rem;margin:auto;padding:2rem 1rem}.manual-quiz h1{font-size:clamp(2rem,6vw,3.5rem)}.manual-quiz fieldset{border:1px solid #dfc3bf;margin:1.25rem 0;padding:1rem}.manual-quiz legend{font-weight:bold;color:var(--purple)}.manual-quiz label{display:block;padding:.55rem 0}.manual-quiz section{padding:1.5rem 0}</style>
+<script defer src="/manual-quiz/quiz.js"></script></head>
+<body>
+<div class="topbar">
+An Elevated Lifestyle. A Built Different Legacy.
+</div>
+
+<header>
+<div class="logo">Classiiee Cookiiee</div>
+<div class="tagline">
+LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
+</div>
+<nav aria-label="Main navigation">
+<a href="/">Home</a>
+<a href="/built-different/">Built Different</a>
+<a href="/shop/">Shop</a>
+<a href="/music/">Music</a>
+<a href="/about/">About</a>
+<a href="/support/">Support</a>
+<a href="/cart/">The Royal Bag (<span id="count">0</span>)</a>
+</nav>
+</header>
+
+<main class="manual-quiz"><h1>Which manual fits your next step?</h1><p>Choose one answer per question. If two goals feel equally important, choose the one you want to work on first.</p>
+<form id="manual-quiz"><fieldset><legend>1. What would you most like to accomplish next?</legend>
+<label><input type="radio" required name="q0" value="guide"> Source a product for my shop</label>
+<label><input type="radio" required name="q0" value="real-estate"> Evaluate a property</label>
+<label><input type="radio" required name="q0" value="finance"> Organize my finances</label>
+</fieldset>
+<fieldset><legend>2. Which decision is closest on your calendar?</legend>
+<label><input type="radio" required name="q1" value="real-estate"> Whether to tour a property</label>
+<label><input type="radio" required name="q1" value="finance"> How to allocate my next paycheck</label>
+<label><input type="radio" required name="q1" value="guide"> Whether to order a sample</label>
+</fieldset>
+<fieldset><legend>3. Which records would you most like to make sense of?</legend>
+<label><input type="radio" required name="q2" value="finance"> Income, expenses, and account balances</label>
+<label><input type="radio" required name="q2" value="guide"> Supplier quotes and order minimums</label>
+<label><input type="radio" required name="q2" value="real-estate"> Listings and comparable sales</label>
+</fieldset>
+<fieldset><legend>4. What could throw your plan off course?</legend>
+<label><input type="radio" required name="q3" value="guide"> A shipment that fails inspection</label>
+<label><input type="radio" required name="q3" value="real-estate"> A repair bill I overlooked</label>
+<label><input type="radio" required name="q3" value="finance"> A month with less income than expected</label>
+</fieldset>
+<fieldset><legend>5. Which conversation would you like to prepare for?</legend>
+<label><input type="radio" required name="q4" value="real-estate"> Speaking with a commercial lender</label>
+<label><input type="radio" required name="q4" value="finance"> Asking a financial professional about fees</label>
+<label><input type="radio" required name="q4" value="guide"> Asking a supplier for written terms</label>
+</fieldset>
+<fieldset><legend>6. Which number do you want to work out first?</legend>
+<label><input type="radio" required name="q5" value="finance"> How much I can set aside each month</label>
+<label><input type="radio" required name="q5" value="guide"> The full cost of getting one unit to my door</label>
+<label><input type="radio" required name="q5" value="real-estate"> The cash a property needs before it can earn rent</label>
+</fieldset>
+<fieldset><legend>7. What would you like to compare side by side?</legend>
+<label><input type="radio" required name="q6" value="guide"> Two suppliers quoting the same item</label>
+<label><input type="radio" required name="q6" value="real-estate"> Two neighborhoods with similar asking prices</label>
+<label><input type="radio" required name="q6" value="finance"> Two uses for money left after bills</label>
+</fieldset>
+<fieldset><legend>8. Which task would you try this weekend?</legend>
+<label><input type="radio" required name="q7" value="real-estate"> List my property deal breakers</label>
+<label><input type="radio" required name="q7" value="finance"> Make an inventory of my income</label>
+<label><input type="radio" required name="q7" value="guide"> Write a product specification</label>
+</fieldset>
+<fieldset><legend>9. What would help you walk away from a poor fit?</legend>
+<label><input type="radio" required name="q8" value="finance"> A written investment policy</label>
+<label><input type="radio" required name="q8" value="guide"> Clear sample acceptance standards</label>
+<label><input type="radio" required name="q8" value="real-estate"> Written purchase criteria</label>
+</fieldset>
+<fieldset><legend>10. What would count as progress in 30 days?</legend>
+<label><input type="radio" required name="q9" value="guide"> A supplier shortlist with verified terms</label>
+<label><input type="radio" required name="q9" value="real-estate"> A completed analysis of one potential deal</label>
+<label><input type="radio" required name="q9" value="finance"> A monthly financial plan I can follow</label>
+</fieldset>
+<button type="submit">Find my manual</button></form>
+<section id="quiz-results" hidden tabindex="-1" aria-labelledby="match-heading"><h2 id="match-heading">Your manual match</h2>
+<article id="match-guide" hidden><h3>Built Different Ultimate Vendor Master Guide</h3><p>Start with Product specification. Write down the materials and quality standards you want every supplier to quote.</p><a href="/built-different/#guide">View this manual</a> · <a href="/built-different/#sample-specification">Open the worksheet preview</a></article>
+<article id="match-real-estate" hidden><h3>Own the Ground</h3><p>Start with Purchase criteria. Set your price ceiling and list the conditions that would make you pass on a property.</p><a href="/built-different/#real-estate">View this manual</a> · <a href="/built-different/#sample-purchase">Open the worksheet preview</a></article>
+<article id="match-finance" hidden><h3>Finance, Investment &amp; Wealth Management</h3><p>Start with Income inventory. Separate dependable income from variable income before building your monthly plan.</p><a href="/built-different/#finance">View this manual</a> · <a href="/built-different/#sample-income">Open the worksheet preview</a></article>
+</section></main>
+
+<footer>
+<h3>Classiiee Cookiiee</h3>
+<p>An Elevated Lifestyle. A Built Different Legacy.</p>
+<p>Website preview. Checkout and live customer services are not yet available.</p>
+<small>Copyright 2026 Classiiee Cookiiee.</small>
+</footer>
+
+<button id="aura-launch" onclick="openAura()" aria-label="Open AURA chat">
+Chat with AURA
+</button>
+
+<div id="aura" hidden>
+<div class="chathead">
+<strong>AURA | Demo Concierge</strong>
+<button onclick="closeAura()" aria-label="Close chat">&times;</button>
+</div>
+<div id="messages" aria-live="polite">
+<p><strong>AURA:</strong> Welcome to Classiiee Cookiiee. I am your demonstration concierge. How may I assist you?</p>
+</div>
+<form class="chatform" onsubmit="sendMessage(event)">
+<input id="message" placeholder="Ask AURA..." aria-label="Your message" autocomplete="off">
+<button type="submit">Send</button>
+</form>
+</div>
+
+
+</body>
+</html>
