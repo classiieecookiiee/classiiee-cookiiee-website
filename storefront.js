@@ -33,7 +33,7 @@ function renderCart() {
   if (sessionStorage.getItem(bundleKey) === "1") items.push({label: "Worksheets & Templates Bundle", cents: 7499, selection});
   document.getElementById("count").textContent = String(items.length);
   const cartText = document.getElementById("cartText");
-  if (cartText) cartText.textContent = items.length ? items.map(describeItem).join(" · ") : "Your cart is empty.";
+  if (cartText) cartText.textContent = items.length ? items.map(describeItem).join(" · ") : "Your Royal Bag is empty.";
   const link = document.getElementById("payment-link");
   if (link) link.hidden = items.length === 0;
   if (document.getElementById("payment-review")) renderPayment(items);
