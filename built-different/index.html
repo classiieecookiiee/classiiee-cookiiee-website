@@ -40,7 +40,7 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 <div class="hero" id="built">
 <h1>Built Different</h1>
 <p>Choose a step-by-step manual, explore an ebook, or put your numbers on paper with a worksheet.</p>
-<nav aria-label="Browse the collection"><a href="#manuals">Manuals</a><a href="#ebooks">Ebooks</a><a href="#worksheets">Worksheets</a></nav>
+<nav aria-label="Browse the collection"><a href="/manual-quiz/">Find my manual</a><a href="#manuals">Manuals</a><a href="#ebooks">Ebooks</a><a href="#worksheets">Worksheets</a></nav>
 </div>
 <section id="manuals"><h2>Step-by-step manuals</h2>
 <p>$199 each · Matching worksheets and templates included in the price at launch.</p>
@@ -48,13 +48,13 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 <article class="card" id="guide"><h3>Built Different Ultimate Vendor Master Guide</h3><p>Explore 155 Black-owned and Black-founded luxury vendors and learn how to plan a wholesale purchase.</p>
 <p><strong>Practice materials</strong> · Sample Inspection and Plan the Next Reorder (separate companion workbook).</p>
 <p><strong>Included templates</strong> · Vendor verification and request for quotation action plans in the Vendors and Sourcing toolkit.</p><button onclick="addCart()">Add to Royal Bag</button></article>
-<article class="card">
+<article class="card" id="real-estate">
 <h3>Own the Ground</h3>
 <p>Learn how to compare real estate markets, evaluate a property, and plan a development. Includes a route for servicemembers and veterans.</p>
 <p><strong>Practice materials</strong> · Personal Balance Sheet, Market Scorecard, and Deal Analysis (Chapter 20).</p>
 <p><strong>Included templates</strong> · Purchase criteria and market comparison action plans in the Real Estate toolkit.</p>
 </article>
-<article class="card">
+<article class="card" id="finance">
 <h3>Finance, Investment &amp; Wealth Management</h3>
 <p>Build a financial plan, evaluate an investment, and decide how to allocate capital.</p>
 <p><strong>Practice materials</strong> · Net Worth, Monthly Financial Plan, Due-Diligence Memo, and Investment Policy (Chapter 15).</p>
@@ -97,7 +97,7 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 </fieldset>
 <h3>Preview the worksheets</h3>
 <p>Open a worksheet to try its fields. Entries are for practice and are not saved. Each buy button adds the same six-toolkit bundle to your Royal Bag. Payments open at launch.</p>
-<details class="worksheet-preview" open>
+<details class="worksheet-preview" id="sample-purchase" open>
 <summary>Real Estate · Purchase criteria</summary>
 <p>Define a property that fits your budget and strategy.</p>
 <fieldset><legend>Purchase criteria</legend>
@@ -109,7 +109,7 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 </fieldset>
 <p><button type="button" data-bundle-button onclick="addWorksheetBundle()">Buy the full bundle — $74.99</button></p>
 </details>
-<details class="worksheet-preview">
+<details class="worksheet-preview" id="sample-specification">
 <summary>Vendors and Sourcing · Product specification</summary>
 <p>Define what suppliers must quote consistently.</p>
 <fieldset><legend>Product specification</legend>
@@ -121,7 +121,7 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 </fieldset>
 <p><button type="button" data-bundle-button onclick="addWorksheetBundle()">Buy the full bundle — $74.99</button></p>
 </details>
-<details class="worksheet-preview">
+<details class="worksheet-preview" id="sample-income">
 <summary>Finance and Wealth · Income inventory</summary>
 <p>List reliable after-tax income separately from variable income.</p>
 <fieldset><legend>Income inventory</legend>
@@ -197,5 +197,12 @@ Chat with AURA
 </div>
 
 
-</body>
+<script>
+function showLinkedWorksheet() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+showLinkedWorksheet();
+window.addEventListener("hashchange", showLinkedWorksheet);
+</script></body>
 </html>
