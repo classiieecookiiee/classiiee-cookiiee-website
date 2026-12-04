@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cart | Classiiee Cookiiee</title>
+<title>The Royal Bag | Classiiee Cookiiee</title>
 <link rel="stylesheet" href="/storefront.css">
 <script defer src="/storefront.js"></script>
 </head>
@@ -24,17 +24,18 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 <a href="/music/">Music</a>
 <a href="/about/">About</a>
 <a href="/support/">Support</a>
-<a href="/cart/" aria-current="page">Cart (<span id="count">0</span>)</a>
+<a href="/cart/" aria-current="page">The Royal Bag (<span id="count">0</span>)</a>
 </nav>
 </header>
 
 <main>
 <section class="center">
-<h1>Your Shopping Cart</h1>
-<p id="cartText" aria-live="polite">Your cart is empty.</p>
+<h1>The Royal Bag</h1>
+<p id="cartText" aria-live="polite">Your Royal Bag is empty.</p>
 <p>Demo only. Payments are not enabled.</p>
 <a href="/built-different/#worksheet-selection">Edit worksheet selection</a>
-<button onclick="clearCart()">Clear cart</button>
+<a class="btn" id="payment-link" href="/payment/" hidden>Continue to payment</a>
+<button onclick="clearCart()">Empty your Royal Bag</button>
 <a class="btn" href="/shop/">Continue shopping</a>
 </section>
 </main>

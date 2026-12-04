@@ -29,11 +29,38 @@ function renderCart() {
   for (const field of document.querySelectorAll('input[name="worksheet"]')) field.checked = selection.includes(field.value);
   updateSelectionControls();
   const items = [];
-  if (sessionStorage.getItem(cartKey) === "1") items.push("Ultimate Vendor Master Guide - $199");
-  if (sessionStorage.getItem(bundleKey) === "1") items.push("Worksheets & Templates Bundle - $74.99. Selected worksheets: " + selection.join(", "));
+  if (sessionStorage.getItem(cartKey) === "1") items.push({label: "Ultimate Vendor Master Guide", cents: 19900});
+  if (sessionStorage.getItem(bundleKey) === "1") items.push({label: "Worksheets & Templates Bundle", cents: 7499, selection});
   document.getElementById("count").textContent = String(items.length);
   const cartText = document.getElementById("cartText");
-  if (cartText) cartText.textContent = items.length ? items.join(" · ") : "Your cart is empty.";
+  if (cartText) cartText.textContent = items.length ? items.map(describeItem).join(" · ") : "Your Royal Bag is empty.";
+  const link = document.getElementById("payment-link");
+  if (link) link.hidden = items.length === 0;
+  if (document.getElementById("payment-review")) renderPayment(items);
+}
+function dollars(cents) {
+  return "$" + (cents / 100).toFixed(2);
+}
+function describeItem(item) {
+  const details = item.selection ? ". Selected worksheets: " + item.selection.join(", ") : "";
+  return item.label + " - " + dollars(item.cents) + details;
+}
+function renderPayment(items) {
+  document.getElementById("payment-empty").hidden = items.length > 0;
+  document.getElementById("payment-review").hidden = !items.length;
+  const list = document.getElementById("payment-items");
+  list.replaceChildren();
+  let subtotal = 0;
+  for (const item of items) {
+    const row = document.createElement("li");
+    row.textContent = describeItem(item);
+    list.appendChild(row);
+    subtotal += item.cents;
+  }
+  const discount = Math.round(subtotal * 5 / 100);
+  document.getElementById("payment-subtotal").textContent = dollars(subtotal);
+  document.getElementById("payment-discount").textContent = "−" + dollars(discount);
+  document.getElementById("payment-total").textContent = dollars(subtotal - discount);
 }
 window.addEventListener("pageshow", renderCart);
 function openAura(){
