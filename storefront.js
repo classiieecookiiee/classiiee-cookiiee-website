@@ -4,7 +4,7 @@ function renderCart() {
   const hasGuide = sessionStorage.getItem(cartKey) === "1";
   document.getElementById("count").textContent = hasGuide ? "1" : "0";
   const cartText = document.getElementById("cartText");
-  if (cartText) cartText.textContent = hasGuide ? "Ultimate Vendor Master Guide - $149.99" : "Your cart is empty.";
+  if (cartText) cartText.textContent = hasGuide ? "Ultimate Vendor Master Guide - $199" : "Your cart is empty.";
 }
 window.addEventListener("pageshow", renderCart);
 function openAura(){
