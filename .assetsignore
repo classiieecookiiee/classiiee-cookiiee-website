@@ -11,3 +11,4 @@
 /products/*
 !/products/*.html
 !/products/catalog.css
+!/music.html
