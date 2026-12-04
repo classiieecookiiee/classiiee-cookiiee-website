@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment | Classiiee Cookiiee</title>
+<link rel="stylesheet" href="/storefront.css">
+<script defer src="/storefront.js"></script>
+<style>
+.payment{max-width:44rem;margin:auto}.payment h1{font-size:clamp(2.5rem,7vw,4rem)}.payment dl{display:grid;grid-template-columns:1fr auto;gap:.8rem;padding:1rem 0;border-block:1px solid #dfc3bf}.payment dd{text-align:right;margin:0}.payment li{margin:.7rem 0}
+</style>
+</head>
+<body>
+<div class="topbar">
+An Elevated Lifestyle. A Built Different Legacy.
+</div>
+
+<header>
+<div class="logo">Classiiee Cookiiee</div>
+<div class="tagline">
+LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
+</div>
+<nav aria-label="Main navigation">
+<a href="/">Home</a>
+<a href="/built-different/">Built Different</a>
+<a href="/shop/">Shop</a>
+<a href="/music/">Music</a>
+<a href="/about/">About</a>
+<a href="/support/">Support</a>
+<a href="/cart/">Cart (<span id="count">0</span>)</a>
+</nav>
+</header>
+
+<main>
+<section class="payment" aria-labelledby="payment-title">
+<h1 id="payment-title">Payment</h1>
+<p id="payment-empty">Your cart is empty. <a href="/built-different/">Browse Built Different</a></p>
+<div id="payment-review" hidden>
+<h2>Order summary</h2>
+<ul id="payment-items"></ul>
+<dl>
+<dt>Subtotal</dt><dd id="payment-subtotal"></dd>
+<dt>Customer discount (5%)</dt><dd id="payment-discount"></dd>
+<dt>Estimated total before tax</dt><dd id="payment-total"></dd>
+</dl>
+<a href="/cart/">Edit your cart</a>
+<h2>Payment method</h2>
+<p>PayPal checkout opens after payment setup and testing. This preview shows your order estimate.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<h3>Classiiee Cookiiee</h3>
+<p>An Elevated Lifestyle. A Built Different Legacy.</p>
+<p>Website preview. Checkout and live customer services are not yet available.</p>
+<small>Copyright 2026 Classiiee Cookiiee.</small>
+</footer>
+
+<button id="aura-launch" onclick="openAura()" aria-label="Open AURA chat">
+Chat with AURA
+</button>
+
+<div id="aura" hidden>
+<div class="chathead">
+<strong>AURA | Demo Concierge</strong>
+<button onclick="closeAura()" aria-label="Close chat">&times;</button>
+</div>
+<div id="messages" aria-live="polite">
+<p><strong>AURA:</strong> Welcome to Classiiee Cookiiee. I am your demonstration concierge. How may I assist you?</p>
+</div>
+<form class="chatform" onsubmit="sendMessage(event)">
+<input id="message" placeholder="Ask AURA..." aria-label="Your message" autocomplete="off">
+<button type="submit">Send</button>
+</form>
+</div>
+
+
+</body>
+</html>
