@@ -1,0 +1,55 @@
+
+:root{
+--blue:#033BF1;
+--purple:#280137;
+--gold:#FFBC00;
+--rose:#B76E79;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:white;color:#010203;font-family:Arial,sans-serif}
+header{text-align:center;background:white;padding:22px 15px}
+.topbar{background:#091b81;color:white;text-align:center;padding:10px;font-size:12px}
+.logo{font-family:Georgia,serif;font-style:italic;font-size:clamp(30px,6vw,48px);color:var(--purple)}
+.tagline{font-size:10px;letter-spacing:3px;margin:10px 0}
+nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:15px;border-top:1px solid #eee}
+nav a{color:var(--purple);font-size:14px;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(125deg,#e7ddff,#fff8f3,#f8e5ef);border-bottom:2px solid var(--gold)}
+h1,h2,h3{font-family:Georgia,serif}
+h1{font-size:clamp(40px,7vw,80px);margin:15px 0;color:var(--purple)}
+h2{color:var(--purple);font-size:32px}
+.eyebrow{letter-spacing:5px;font-size:12px;font-weight:bold}
+.hero p{max-width:550px;margin:20px auto;line-height:1.7}
+button,.btn{background:var(--blue);color:white;border:1px solid var(--gold);padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;font:inherit}
+.features{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;padding:25px;font-size:12px;font-weight:bold;color:var(--purple);border-bottom:1px solid #eee}
+section{padding:40px 22px;max-width:1250px;margin:auto}
+.featured{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:35px;background:#fcf7fb}
+.book{background:linear-gradient(135deg,#fff,#e8c8ef);border-left:18px solid var(--purple);box-shadow:8px 12px 22px #0003;padding:45px 20px;text-align:center;max-width:320px;margin:auto;color:var(--purple)}
+.book h2{font-size:36px}
+.price{font: bold 38px Georgia;color:var(--purple)}
+.collections{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{border:1px solid #dfc3bf;border-radius:12px;text-align:center;padding:25px 15px;background:linear-gradient(#f9effa,white)}
+.card h3{font-size:23px;color:var(--purple)}
+.card p{line-height:1.5}
+.center{text-align:center}
+footer{background:var(--purple);color:white;text-align:center;padding:35px 20px;line-height:1.7}
+#aura-launch{position:fixed;bottom:20px;right:20px;background:var(--purple);border:2px solid var(--gold);z-index:20}
+#aura{position:fixed;bottom:85px;right:15px;width:min(340px,calc(100vw - 30px));background:white;border:1px solid var(--gold);border-radius:15px;box-shadow:0 10px 40px #0003;overflow:hidden;z-index:30}
+[hidden]{display:none!important}
+.chathead{background:var(--purple);color:white;padding:15px;display:flex;align-items:center;justify-content:space-between}
+.chathead button{background:transparent;border:0;padding:5px 12px;font-size:22px}
+#messages{height:200px;overflow:auto;padding:15px;font-size:14px;line-height:1.5}
+.chatform{display:flex;padding:10px;gap:5px}
+.chatform input{width:100%;min-width:0;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:16px}
+.chatform button{padding:10px}
+@media(max-width:700px){
+.featured{grid-template-columns:1fr}
+.collections{grid-template-columns:repeat(2,1fr)}
+.hero{padding:45px 15px}
+nav{gap:14px}
+}
+@media(max-width:370px){
+.collections{grid-template-columns:1fr}
+}
+
+nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em}

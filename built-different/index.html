@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built Different | Classiiee Cookiiee</title>
+<link rel="stylesheet" href="/storefront.css">
+<script defer src="/storefront.js"></script>
+</head>
+<body>
+<div class="topbar">
+An Elevated Lifestyle. A Built Different Legacy.
+</div>
+
+<header>
+<div class="logo">Classiiee Cookiiee</div>
+<div class="tagline">
+LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
+</div>
+<nav aria-label="Main navigation">
+<a href="/">Home</a>
+<a href="/built-different/" aria-current="page">Built Different</a>
+<a href="/shop/">Shop</a>
+<a href="/music/">Music</a>
+<a href="/about/">About</a>
+<a href="/support/">Support</a>
+<a href="/cart/">Cart (<span id="count">0</span>)</a>
+</nav>
+</header>
+
+<main>
+<div class="hero" id="built">
+<div class="eyebrow">CLASSIIEE COOKIIEE</div>
+<h1>BUILT DIFFERENT</h1>
+<div class="eyebrow">LEARN | SOURCE | BUILD | OWN</div>
+<p>Premium vendor guides, business manuals and entrepreneur resources to help you start, grow and scale your business.</p>
+<a class="btn" href="#guide">Explore Built Different</a>
+</div>
+
+<div class="features">
+<span>DIGITAL RESOURCES</span>
+<span>VENDOR SOURCING</span>
+<span>BUSINESS EDUCATION</span>
+<span>LUXURY FASHION</span>
+</div>
+
+<section class="featured" id="guide">
+<div class="book">
+<div class="logo" style="font-size:24px">
+Classiiee Cookiiee
+</div>
+<h3>BUILT DIFFERENT</h3>
+<p>THE ULTIMATE</p>
+<h2>VENDOR MASTER GUIDE</h2>
+<p>LEARN. SOURCE. BUILD. OWN.</p>
+</div>
+<div>
+<div class="eyebrow">FEATURED DIGITAL RESOURCE</div>
+<h2>The Ultimate Vendor Master Guide</h2>
+<p>Your resource for exploring business opportunities in fashion, beauty, accessories and more.</p>
+<ul style="line-height:1.9">
+<li>Hair, wigs and beauty</li>
+<li>Luxury apparel for women and men</li>
+<li>Footwear and handbags</li>
+<li>Jewelry and accessories</li>
+<li>Skincare and fragrance</li>
+</ul>
+<div class="price">$149.99</div>
+<p>Preview pricing — not currently for sale.</p>
+<button onclick="addCart()">Add to demo cart</button>
+</div>
+</section>
+</main>
+
+<footer>
+<h3>Classiiee Cookiiee</h3>
+<p>An Elevated Lifestyle. A Built Different Legacy.</p>
+<p>Website preview. Checkout and live customer services are not yet available.</p>
+<small>Copyright 2026 Classiiee Cookiiee.</small>
+</footer>
+
+<button id="aura-launch" onclick="openAura()" aria-label="Open AURA chat">
+Chat with AURA
+</button>
+
+<div id="aura" hidden>
+<div class="chathead">
+<strong>AURA | Demo Concierge</strong>
+<button onclick="closeAura()" aria-label="Close chat">&times;</button>
+</div>
+<div id="messages" aria-live="polite">
+<p><strong>AURA:</strong> Welcome to Classiiee Cookiiee. I am your demonstration concierge. How may I assist you?</p>
+</div>
+<form class="chatform" onsubmit="sendMessage(event)">
+<input id="message" placeholder="Ask AURA..." aria-label="Your message" autocomplete="off">
+<button type="submit">Send</button>
+</form>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support | Classiiee Cookiiee</title>
+<link rel="stylesheet" href="/storefront.css">
+<script defer src="/storefront.js"></script>
+</head>
+<body>
+<div class="topbar">
+An Elevated Lifestyle. A Built Different Legacy.
+</div>
+
+<header>
+<div class="logo">Classiiee Cookiiee</div>
+<div class="tagline">
+LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
+</div>
+<nav aria-label="Main navigation">
+<a href="/">Home</a>
+<a href="/built-different/">Built Different</a>
+<a href="/shop/">Shop</a>
+<a href="/music/">Music</a>
+<a href="/about/">About</a>
+<a href="/support/" aria-current="page">Support</a>
+<a href="/cart/">Cart (<span id="count">0</span>)</a>
+</nav>
+</header>
+
+<main>
+<section id="support" class="center">
+<h1>Meet AURA</h1>
+<p>Your Classiiee Cookiiee digital concierge.</p>
+<button onclick="openAura()">Chat with AURA</button>
+</section>
+</main>
+
+<footer>
+<h3>Classiiee Cookiiee</h3>
+<p>An Elevated Lifestyle. A Built Different Legacy.</p>
+<p>Website preview. Checkout and live customer services are not yet available.</p>
+<small>Copyright 2026 Classiiee Cookiiee.</small>
+</footer>
+
+<button id="aura-launch" onclick="openAura()" aria-label="Open AURA chat">
+Chat with AURA
+</button>
+
+<div id="aura" hidden>
+<div class="chathead">
+<strong>AURA | Demo Concierge</strong>
+<button onclick="closeAura()" aria-label="Close chat">&times;</button>
+</div>
+<div id="messages" aria-live="polite">
+<p><strong>AURA:</strong> Welcome to Classiiee Cookiiee. I am your demonstration concierge. How may I assist you?</p>
+</div>
+<form class="chatform" onsubmit="sendMessage(event)">
+<input id="message" placeholder="Ask AURA..." aria-label="Your message" autocomplete="off">
+<button type="submit">Send</button>
+</form>
+</div>
+
+
+</body>
+</html>
