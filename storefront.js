@@ -109,8 +109,6 @@ messages.scrollTop=messages.scrollHeight;
 /* Site-wide VIP invitation; registration is handled by the existing hosted form. */
 (function vipInvitation(){
   if (/^\/(cart|payment|checkout)(\/|$)/i.test(location.pathname)) return;
-  const key="cc-vip-dismissed-until";
-  try { if(Number(localStorage.getItem(key))>Date.now()) return; } catch(e){}
   if(typeof HTMLDialogElement==="undefined") return;
   const dialog=document.createElement("dialog");
   dialog.setAttribute("aria-labelledby","vip-title");
@@ -118,9 +116,9 @@ messages.scrollTop=messages.scrollHeight;
   dialog.innerHTML=`<button type="button" data-vip-close aria-label="Close VIP invitation" style="float:right;background:transparent;color:#280137;border:0;font-size:26px;cursor:pointer">×</button><p style="clear:both;color:#8b4653;letter-spacing:2px;font-size:12px">CLASSIIEE COOKIIEE · VIP</p><h2 id="vip-title" style="font-family:Georgia,serif;color:#280137">Your Next Chapter Begins Here.</h2><hr style="border:0;border-top:2px solid #FFBC00;width:80px"><p>You deserve a life filled with purpose, prosperity, confidence, and luxury.</p><p>Join our exclusive VIP community and be among the first to discover new ebooks and manuals, business and generational wealth insights, exclusive offers, music releases, and future luxury fashion collections.</p><a href="https://manage.kmail-lists.com/subscriptions/subscribe?a=XEMjRK&amp;g=WAXvhw" style="display:block;background:#033BF1;color:white;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold">Unlock My VIP Access</a><button type="button" data-vip-close style="background:transparent;color:#280137;border:0;text-decoration:underline;padding:14px;cursor:pointer">Maybe later — continue exploring</button><p style="font-size:12px">Complimentary membership. Unsubscribe anytime.</p><p style="font-family:Georgia,serif;font-style:italic">Built Different. Live Classiiee. Leave a Legacy.</p>`;
   const style=document.createElement("style");style.textContent="dialog[aria-labelledby=vip-title]::backdrop{background:rgba(40,1,55,.55)}";document.head.append(style);
   document.body.append(dialog);
-  const dismiss=()=>{try{localStorage.setItem(key,String(Date.now()+86400000));}catch(e){}};
-  dialog.addEventListener("close",dismiss);
   dialog.querySelectorAll("[data-vip-close]").forEach(b=>b.addEventListener("click",()=>dialog.close()));
-  dialog.querySelector("a").addEventListener("click",dismiss);
-  setTimeout(()=>{if(!dialog.open)dialog.showModal();},5000);
+  dialog.querySelector("a").addEventListener("click",()=>dialog.close());
+  const show=()=>{if(!dialog.open)dialog.showModal();};
+  window.addEventListener("pageshow",show);
+  document.addEventListener("click",event=>{const tab=event.target.closest("nav a, [role=tab]");if(!tab)return;const href=tab.getAttribute("href");if(!href||href.startsWith("#")||new URL(href,location.href).href===location.href)show();});
 })();
