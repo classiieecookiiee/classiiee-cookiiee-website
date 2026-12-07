@@ -30,7 +30,7 @@ function renderCart() {
   for (const field of document.querySelectorAll('input[name="worksheet"]')) field.checked = selection.includes(field.value);
   updateSelectionControls();
   const items = [];
-  if (sessionStorage.getItem(albumKey) === "1") items.push({label: "Roots & Royalty · Full digital album", cents: 4999});
+  if (sessionStorage.getItem(albumKey) === "1") items.push({label: "Roots & Royalty · Digital EP", cents: 3000});
   if (sessionStorage.getItem(cartKey) === "1") items.push({label: "Ultimate Vendor Master Guide", cents: 19900});
   if (sessionStorage.getItem(bundleKey) === "1") items.push({label: "Worksheets & Templates Bundle", cents: 7499, selection});
   document.getElementById("count").textContent = String(items.length);
