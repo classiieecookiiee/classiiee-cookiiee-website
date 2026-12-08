@@ -1,0 +1,16 @@
+# Never serve repository metadata or local credentials
+.git/
+.github/
+.gitignore
+.assetsignore
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+node_modules/
+.wrangler/
+wrangler.toml
+wrangler.json
+wrangler.jsonc
