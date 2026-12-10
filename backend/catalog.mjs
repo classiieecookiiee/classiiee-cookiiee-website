@@ -207,6 +207,6 @@ export function quote(ids,referral=false){
  if(!Array.isArray(ids)||ids.length<1||ids.length>20||new Set(ids).size!==ids.length)throw Error("Choose unique products.");
  const selected=ids.map(id=>products.find(p=>p.id===id&&p.ready));if(selected.some(p=>!p))throw Error("A product is not ready.");
  const fileKeys=selected.flatMap(p=>p.files);if(new Set(fileKeys).size!==fileKeys.length)throw Error("A companion workbook is already included in another selection.");
- const subtotal=selected.reduce((s,p)=>s+p.priceCents,0),rate=referral?10:5,discount=Math.round(subtotal*rate/100);
+ const subtotal=selected.reduce((s,p)=>s+p.priceCents,0),rate=referral===true?10:0,discount=Math.round(subtotal*rate/100);
  return {ids,subtotal,discount,total:subtotal-discount,rate,currency:"USD"};
 }
