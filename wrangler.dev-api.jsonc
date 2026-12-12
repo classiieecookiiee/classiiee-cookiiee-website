@@ -21,7 +21,7 @@
     "APP_ORIGIN": "https://classiiee-cookiiee-dev-api.classiieecookiiee.workers.dev",
     "CHECKOUT_ENABLED": "false",
     "AUTH_ENABLED": "false",
-    "SANDBOX_CHECKOUT_ENABLED": "false",
+    "SANDBOX_CHECKOUT_ENABLED": "true",
     "DOWNLOADS_ENABLED": "false",
     "TEST_DOWNLOADS_ENABLED": "false"
   },
