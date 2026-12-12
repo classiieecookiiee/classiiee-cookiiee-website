@@ -108,7 +108,19 @@ messages.scrollTop=messages.scrollHeight;
 
 /* Site-wide VIP invitation; registration is handled by the existing hosted form. */
 (function vipInvitation(){
-  if (/^\/(payment|checkout)(\/|$)/i.test(location.pathname)) return;
+  if (/^\/(payment|checkout|cart)(\/|$)/i.test(location.pathname)) return;
+  const seenKey = "cc-vip-invitation-seen";
+  const hasSeen = () => {
+    try { if (localStorage.getItem(seenKey) === "1") return true; } catch {}
+    try { if (sessionStorage.getItem(seenKey) === "1") return true; } catch {}
+    return document.cookie.split(";").some(value => value.trim() === seenKey + "=1");
+  };
+  const rememberSeen = () => {
+    try { localStorage.setItem(seenKey, "1"); } catch {}
+    try { sessionStorage.setItem(seenKey, "1"); } catch {}
+    document.cookie = seenKey + "=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure";
+  };
+  if (hasSeen()) return;
   if(typeof HTMLDialogElement==="undefined") return;
   const dialog=document.createElement("dialog");
   dialog.setAttribute("aria-labelledby","vip-title");
@@ -118,7 +130,13 @@ messages.scrollTop=messages.scrollHeight;
   document.body.append(dialog);
   dialog.querySelectorAll("[data-vip-close]").forEach(b=>b.addEventListener("click",()=>dialog.close()));
   dialog.querySelector("a").addEventListener("click",()=>dialog.close());
-  const show=()=>{if(!dialog.open)dialog.showModal();};
-  window.addEventListener("pageshow",show);
-  document.addEventListener("click",event=>{const tab=event.target.closest("nav a, [role=tab]");if(!tab)return;const href=tab.getAttribute("href");if(!href||href.startsWith("#")||new URL(href,location.href).href===location.href)show();});
+  let shown = false;
+  const show = () => {
+    if (shown || hasSeen() || dialog.open) return;
+    dialog.showModal();
+    shown = true;
+    rememberSeen();
+  };
+  if (document.readyState === "complete") show();
+  else window.addEventListener("pageshow", show, { once: true });
 })();
