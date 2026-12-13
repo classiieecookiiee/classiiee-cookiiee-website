@@ -1,7 +1,7 @@
 import {products} from "./catalog.mjs";
 // No signed public links or user-supplied R2 keys. Check purchase on every request.
 export function deliveryMode(env,now=Date.now()){
- if(env.APP_ENV==="production"&&env.CHECKOUT_ENABLED==="true"&&env.DOWNLOADS_ENABLED==="true"&&now>=Date.parse("2027-01-29T00:00:00-07:00")&&env.DIGITAL_PRODUCTS&&env.CUSTOMER_DB)return "production";
+ if(env.APP_ENV==="production"&&env.CHECKOUT_ENABLED==="true"&&env.DOWNLOADS_ENABLED==="true"&&now>=Date.parse("2027-01-28T00:00:00-07:00")&&env.DIGITAL_PRODUCTS&&env.CUSTOMER_DB)return "production";
  if(env.APP_ENV==="preview"&&env.TEST_DOWNLOADS_ENABLED==="true"&&env.SANDBOX_CHECKOUT_ENABLED==="true"&&env.TEST_FILES&&env.CUSTOMER_DB)return "fixture";
  return null;
 }
