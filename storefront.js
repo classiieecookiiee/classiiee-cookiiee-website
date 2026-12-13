@@ -2,6 +2,7 @@
 const cartKey = "cc-demo-vendor-guide";
 const albumKey = "cc-roots-royalty-album";
 const bundleKey = "cc-demo-worksheet-bundle";
+const additionalProducts = [["cc-real-estate","Own the Ground",19900],["cc-finance","Finance, Investment & Wealth Management",19900],["cc-manifest","Manifest Different",9900],["cc-ownership","The Business Ownership Structures Guide",9900],["cc-millionaire","Millionaire by Design",9900]];
 const worksheetNames = ["Purchase criteria","Product specification","Income inventory","Audience research","Business concept","Family mission"];
 const selectionKey = "cc-demo-bundle-selection";
 function savedSelection() {
@@ -32,6 +33,7 @@ function renderCart() {
   const items = [];
   if (sessionStorage.getItem(albumKey) === "1") items.push({label: "Roots & Royalty · Full digital album", cents: 4999});
   if (sessionStorage.getItem(cartKey) === "1") items.push({label: "Ultimate Vendor Master Guide", cents: 19900});
+  for (const [key,label,cents] of additionalProducts) if (sessionStorage.getItem(key) === "1") items.push({label,cents});
   if (sessionStorage.getItem(bundleKey) === "1") items.push({label: "Worksheets & Templates Bundle", cents: 7499, selection});
   document.getElementById("count").textContent = String(items.length);
   const cartText = document.getElementById("cartText");
@@ -84,6 +86,7 @@ function clearCart() {
   sessionStorage.removeItem(albumKey);
   sessionStorage.removeItem(cartKey);
   sessionStorage.removeItem(bundleKey);
+  for (const [key] of additionalProducts) sessionStorage.removeItem(key);
   sessionStorage.removeItem(selectionKey);
   renderCart();
 }
@@ -97,7 +100,7 @@ const auraTopics = [
   [/roots\s*(?:&|and)\s*royalty|music|album|tracklist|songs?|chorus|listen/, "Roots & Royalty is a 13-track digital album priced at $49.99. You can find the tracklist and available previews on the Music page. Full downloads are intended for purchasers when checkout opens.", "/music/", "Explore Roots & Royalty"],
   [/fashion|boutique|clothing|retail/, "Classiiee Cookiiee's luxury fashion collection is planned for a future release. Visit the shop for updates.", "/shop/", "Visit the shop"],
   [/vip|subscribe|newsletter|email list/, "VIP registration is complimentary. Submit your email and follow the confirmation instructions to complete signup.", "https://manage.kmail-lists.com/subscriptions/subscribe?a=XEMjRK&g=WAXvhw", "Join the VIP list"],
-  [/launch|release date/, "The official website launch is scheduled for January 29, 2027.", "/", "Visit the homepage"],
+  [/launch|release date/, "The official website launch is scheduled for January 28, 2027.", "/", "Visit the homepage"],
   [/who (?:are|is)|(?:your|the) (?:brand|company|business)|founder|mission|about (?:you|us)/, "Classiiee Cookiiee brings together business education, independent music, and a future luxury lifestyle collection. Built Different is our slogan for education and merchandise.", "/about/", "Meet Classiiee Cookiiee"]
 ];
 
