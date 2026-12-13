@@ -13,7 +13,7 @@ export default {async fetch(req,env){
  if(path==="/api/launch"&&method==="GET")return json({launchAt:new Date(LAUNCH_AT).toISOString(),launchGate:launchGate(env),checkoutAvailable:false,accountAvailable:authReady(env),sandboxAvailable:sandboxReady(env)&&authReady(env)});
  if(path==="/api/catalog"&&method==="GET")return json(publicCatalog);
  if(path==="/api/dev/paypal-health"&&method==="GET"){
-  if(url.hostname!=="classiiee-cookiiee-dev-api.classiieecookiiee.workers.dev"||env.APP_ENV!=="preview"||env.CHECKOUT_ENABLED!=="false"||env.SANDBOX_CHECKOUT_ENABLED!=="false"||!req.headers.get("Cf-Access-Jwt-Assertion"))return json({error:"Unavailable."},404);
+  if(url.hostname!=="classiiee-cookiiee-dev-api.classiieecookiiee.workers.dev"||env.APP_ENV!=="preview"||env.CHECKOUT_ENABLED!=="false"||env.SANDBOX_CHECKOUT_ENABLED!=="true"||!req.headers.get("Cf-Access-Jwt-Assertion"))return json({error:"Unavailable."},404);
   const diagnostic=(stage,status=503,detail={})=>{console.warn(JSON.stringify({event:"sandbox-health",stage,...detail}));return json({sandbox:stage,commerce:"disabled"},status);};
   if(!env.PAYPAL_SANDBOX_CLIENT_ID||!env.PAYPAL_SANDBOX_SECRET||!env.PAYPAL_SANDBOX_MERCHANT_ID||!env.CUSTOMER_DB)return diagnostic("configuration incomplete");
   const bucket=Math.floor(Date.now()/60000);
