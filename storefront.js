@@ -59,10 +59,8 @@ function renderPayment(items) {
     list.appendChild(row);
     subtotal += item.cents;
   }
-  const discount = Math.round(subtotal * 5 / 100);
   document.getElementById("payment-subtotal").textContent = dollars(subtotal);
-  document.getElementById("payment-discount").textContent = "−" + dollars(discount);
-  document.getElementById("payment-total").textContent = dollars(subtotal - discount);
+  document.getElementById("payment-total").textContent = dollars(subtotal);
 }
 window.addEventListener("pageshow", renderCart);
 let auraOpener;
