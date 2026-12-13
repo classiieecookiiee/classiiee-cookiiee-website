@@ -2,7 +2,7 @@ import {publicCatalog,products} from "./catalog.mjs";
 import {authReady,customer,startAuth,finishAuth,signOut} from "./auth.mjs";
 import {sandboxReady,createOrder,captureOrder} from "./payments.mjs";
 import {deliveryMode,downloadList,deliver} from "./downloads.mjs";
-export const LAUNCH_AT=Date.parse("2027-01-29T00:00:00-07:00");
+export const LAUNCH_AT=Date.parse("2027-01-28T00:00:00-07:00");
 export function launchGate(env,now=Date.now()){return env.APP_ENV==="production"&&env.CHECKOUT_ENABLED==="true"&&Number.isFinite(now)&&now>=LAUNCH_AT;}
 const headers={"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","x-robots-tag":"noindex, nofollow","referrer-policy":"no-referrer"};
 const json=(data,status=200,extra={})=>new Response(JSON.stringify(data),{status,headers:{...headers,...extra}});
