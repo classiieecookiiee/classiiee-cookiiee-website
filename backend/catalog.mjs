@@ -223,10 +223,10 @@ export const products=[
   }
 ];
 export const publicCatalog=products.map(({files,...p})=>p);
-export function quote(ids,referral=false,subscriber=false){
+export function quote(ids){
  if(!Array.isArray(ids)||ids.length<1||ids.length>20||new Set(ids).size!==ids.length)throw Error("Choose unique products.");
  const selected=ids.map(id=>products.find(p=>p.id===id&&p.ready));if(selected.some(p=>!p))throw Error("A product is not ready.");
  const fileKeys=selected.flatMap(p=>p.files);if(new Set(fileKeys).size!==fileKeys.length)throw Error("A companion workbook is already included in another selection.");
- const subtotal=selected.reduce((s,p)=>s+p.priceCents,0),eligibleSubtotal=selected.filter(p=>p.category==="education"||p.category==="retail"||p.category==="merchandise").reduce((s,p)=>s+p.priceCents,0),rate=eligibleSubtotal===0?0:referral===true?10:subscriber===true?5:0,discount=Math.round(eligibleSubtotal*rate/100);
+ const subtotal=selected.reduce((s,p)=>s+p.priceCents,0),eligibleSubtotal=selected.filter(p=>p.category==="education"||p.category==="retail"||p.category==="merchandise").reduce((s,p)=>s+p.priceCents,0),rate=0,discount=0;
  return {ids,subtotal,eligibleSubtotal,discount,total:subtotal-discount,rate,currency:"USD"};
 }
