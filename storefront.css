@@ -55,3 +55,16 @@ nav{gap:14px}
 nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em}
 
 .catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:18px}
+
+.aura-support {
+  margin: 0;
+  padding: .65rem 1rem;
+  background: #fff;
+  text-align: center;
+}
+
+.aura-support a,
+#messages a {
+  color: #280137;
+  text-decoration: underline;
+}

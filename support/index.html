@@ -34,6 +34,11 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 <p>Your Classiiee Cookiiee digital concierge.</p>
 <button onclick="openAura()">Chat with AURA</button>
 </section>
+<section id="contact-support" class="center" aria-labelledby="contact-heading">
+<h2 id="contact-heading">Contact customer support</h2>
+<p>For help with products, orders, billing, or downloads, email our support team. Include the product name and your order number if available. Keep passwords and card details private.</p>
+<p><a href="mailto:support@classiieecookiiee.com">support@classiieecookiiee.com</a></p>
+</section>
 </main>
 
 <footer>
@@ -49,14 +54,14 @@ Chat with AURA
 
 <div id="aura" hidden>
 <div class="chathead">
-<strong>AURA | Demo Concierge</strong>
+<strong>AURA | Customer Concierge</strong>
 <button onclick="closeAura()" aria-label="Close chat">&times;</button>
 </div>
 <div id="messages" aria-live="polite">
-<p><strong>AURA:</strong> Welcome to Classiiee Cookiiee. I am your demonstration concierge. How may I assist you?</p>
+<p><strong>AURA:</strong> Welcome to Classiiee Cookiiee. Ask me about products, prices, or how to get help.</p>
 </div>
 <form class="chatform" onsubmit="sendMessage(event)">
-<input id="message" placeholder="Ask AURA..." aria-label="Your message" autocomplete="off">
+<input id="message" placeholder="Ask AURA..." aria-label="Your message" autocomplete="off" maxlength="500" required>
 <button type="submit">Send</button>
 </form>
 </div>
