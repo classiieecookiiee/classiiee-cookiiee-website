@@ -11,7 +11,7 @@ async function call(env,path,body,id){
 export async function createOrder(req,env,user,json){
  if(!sandboxReady(env))return json({error:"Sandbox checkout locked."},503);
  const {ids}=await req.json(),db=env.CUSTOMER_DB;let q;
- try{const r=await db.prepare("SELECT id FROM referrals WHERE referred_id=? AND verified_at IS NOT NULL").bind(user.id).first();q=quote(ids,!!r);}catch(e){return json({error:"Choose available products without duplicate included workbooks."},400);}
+ try{q=quote(ids);}catch(e){return json({error:"Choose available products without duplicate included workbooks."},400);}
  const owned=await db.prepare("SELECT DISTINCT e.product_id FROM entitlements e JOIN orders o ON o.id=e.order_id WHERE o.customer_id=? AND o.status='paid' AND e.revoked_at IS NULL").bind(user.id).all();
  const files=new Set(owned.results.flatMap(x=>products.find(p=>p.id===x.product_id)?.files||[]));
  if(q.ids.some(id=>products.find(p=>p.id===id).files.some(key=>files.has(key))))return json({error:"A selected resource is already in your library."},409);
