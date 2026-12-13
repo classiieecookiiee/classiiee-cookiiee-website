@@ -68,3 +68,5 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em
   color: #280137;
   text-decoration: underline;
 }
+
+@media(max-width:700px){#aura-launch{font-size:12px;padding:8px 12px;min-height:44px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:24px}#aura{bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
