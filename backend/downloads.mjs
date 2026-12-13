@@ -8,7 +8,7 @@ export function deliveryMode(env,now=Date.now()){
 export function downloadList(id,mode){
  const p=products.find(x=>x.id===id&&x.ready);
  if(!p||!mode)return [];
- return p.files.map((key,i)=>({label:key.split("/").pop().replace(/\.pdf$/i,"").replace(/_/g," "),url:"/api/download/"+p.id+"/"+i}));
+ return p.files.map((key,i)=>({label:key.split("/").pop().replace(/\.(pdf|zip)$/i,"").replace(/_/g," "),url:"/api/download/"+p.id+"/"+i}));
 }
 export async function deliver({env,user,id,index,mode,json}){
  if(!mode)return json({error:"Downloads are locked."},503);
@@ -23,5 +23,5 @@ export async function deliver({env,user,id,index,mode,json}){
  const object=await bucket.get(mode==="fixture"?"fixtures/sample.pdf":p.files[Number(index)]);
  if(!object||!object.body)return json({error:"Resource temporarily unavailable."},503);
  const filename=mode==="fixture"?"sandbox-test-only.pdf":p.files[Number(index)].split("/").pop().replace(/[^a-zA-Z0-9._ -]/g,"_");
- return new Response(object.body,{status:200,headers:{"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="'+filename+'"',"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; sandbox","Cross-Origin-Resource-Policy":"same-origin"}});
+ return new Response(object.body,{status:200,headers:{"Content-Type":mode==="fixture"?"application/pdf":filename.toLowerCase().endsWith(".zip")?"application/zip":"application/pdf","Content-Disposition":'attachment; filename="'+filename+'"',"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer","Content-Security-Policy":"default-src 'none'; sandbox","Cross-Origin-Resource-Policy":"same-origin"}});
 }
