@@ -10,8 +10,8 @@
   "previews": {
     "r2_buckets": [
       {
-        "binding": "DIGITAL_PRODUCTS",
-        "bucket_name": "classiiee-cookiiee-digital-products"
+        "binding": "TEST_FILES",
+        "bucket_name": "classiiee-cookiiee-test-files"
       }
     ],
     "d1_databases": [
