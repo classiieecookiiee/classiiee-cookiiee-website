@@ -93,7 +93,7 @@ function clearCart() {
 const auraTopics = [
   [/vendor|sourcing|wholesale/, "The Ultimate Vendor Master Guide covers Black-owned and Black-founded luxury vendors and wholesale planning. It is $199.", "/built-different/#guide", "Explore the vendor guide"],
   [/real estate|own the ground|property/, "Own the Ground is a $199 manual on comparing markets, evaluating properties, and planning development. It includes practice materials and templates.", "/built-different/#real-estate", "Explore Own the Ground"],
-  [/finance|investment|wealth management/, "Finance, Investment & Wealth Management is a $199 manual on financial planning, investment evaluation, and capital allocation.", "/built-different/#finance", "Explore the finance manual"],
+  [/finance|investment|wealth management/, "Finance, Investment & Wealth Management is a $199 manual on financial planning, investment evaluation, and capital allocation. The 22-page printable companion workbook is included at no additional charge at launch.", "/built-different/#finance", "Explore the finance manual"],
   [/manifest different|law of attraction/, "Manifest Different is a $99 ebook on turning goals into measurable habits, with planning and review templates.", "/built-different/#ebooks", "Browse ebooks"],
   [/ownership structures|business structures|entity comparison/, "The Business Ownership Structures Guide is a $99 ebook comparing U.S. business structures, with selection and formation exercises.", "/built-different/#ebooks", "Browse ebooks"],
   [/millionaire by design/, "Millionaire by Design is a $99 ebook on earning and retaining profit and building lasting wealth, with worksheets and action plans.", "/built-different/#ebooks", "Browse ebooks"],
