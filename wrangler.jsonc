@@ -1,0 +1,15 @@
+{
+  "name": "classiiee-cookiiee-website",
+  "compatibility_date": "2026-11-13",
+  "assets": {
+    "directory": "."
+  },
+  "previews": {
+    "vars": {
+      "APP_ENV": "preview",
+      "CHECKOUT_ENABLED": "false",
+      "AUTH_ENABLED": "false",
+      "DOWNLOADS_ENABLED": "false"
+    }
+  }
+}
