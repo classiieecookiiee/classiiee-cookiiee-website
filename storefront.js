@@ -1,40 +1,14 @@
 
 const cartKey = "cc-demo-vendor-guide";
 const albumKey = "cc-roots-royalty-album";
-const bundleKey = "cc-demo-worksheet-bundle";
 const additionalProducts = [["cc-real-estate","Own the Ground",19900],["cc-finance","Finance, Investment & Wealth Management",19900],["cc-manifest","Manifest Different",9900],["cc-ownership","The Business Ownership Structures Guide",9900],["cc-millionaire","Millionaire by Design",9900]];
-const worksheetNames = ["Purchase criteria","Product specification","Income inventory","Audience research","Business concept","Family mission"];
-const selectionKey = "cc-demo-bundle-selection";
-function savedSelection() {
-  const stored = sessionStorage.getItem(selectionKey);
-  if (stored === null) return worksheetNames;
-  return worksheetNames.filter(name => stored.split("|").includes(name));
-}
-function updateSelectionControls() {
-  const fields = document.querySelectorAll('input[name="worksheet"]');
-  if (!fields.length) return;
-  const selected = Array.from(fields).filter(field => field.checked);
-  document.getElementById("selection-status").textContent = selected.length ? selected.length + " of 6 selected." : "Select at least one worksheet to add the bundle.";
-  for (const button of document.querySelectorAll("[data-bundle-button]")) button.disabled = !selected.length;
-}
-function addWorksheetBundle() {
-  const selected = Array.from(document.querySelectorAll('input[name="worksheet"]:checked'), field => field.value);
-  if (!selected.length) return;
-  sessionStorage.setItem(selectionKey, selected.join("|"));
-  addCart(bundleKey);
-}
-document.addEventListener("change", event => {
-  if (event.target.name === "worksheet") updateSelectionControls();
-});
 function renderCart() {
-  const selection = savedSelection();
-  for (const field of document.querySelectorAll('input[name="worksheet"]')) field.checked = selection.includes(field.value);
-  updateSelectionControls();
+  sessionStorage.removeItem("cc-demo-worksheet-bundle");
+  sessionStorage.removeItem("cc-demo-bundle-selection");
   const items = [];
   if (sessionStorage.getItem(albumKey) === "1") items.push({label: "Roots & Royalty · Full digital album", cents: 4999});
   if (sessionStorage.getItem(cartKey) === "1") items.push({label: "Ultimate Vendor Master Guide", cents: 19900});
   for (const [key,label,cents] of additionalProducts) if (sessionStorage.getItem(key) === "1") items.push({label,cents});
-  if (sessionStorage.getItem(bundleKey) === "1") items.push({label: "Worksheets & Templates Bundle", cents: 7499, selection});
   document.getElementById("count").textContent = String(items.length);
   const cartText = document.getElementById("cartText");
   if (cartText) cartText.textContent = items.length ? items.map(describeItem).join(" · ") : "Your Royal Bag is empty.";
@@ -46,8 +20,7 @@ function dollars(cents) {
   return "$" + (cents / 100).toFixed(2);
 }
 function describeItem(item) {
-  const details = item.selection ? ". Selected worksheets: " + item.selection.join(", ") : "";
-  return item.label + " - " + dollars(item.cents) + details;
+  return item.label + " - " + dollars(item.cents);
 }
 function renderPayment(items) {
   document.getElementById("payment-empty").hidden = items.length > 0;
@@ -85,9 +58,7 @@ function addCart(key = cartKey) {
 function clearCart() {
   sessionStorage.removeItem(albumKey);
   sessionStorage.removeItem(cartKey);
-  sessionStorage.removeItem(bundleKey);
   for (const [key] of additionalProducts) sessionStorage.removeItem(key);
-  sessionStorage.removeItem(selectionKey);
   renderCart();
 }
 const auraTopics = [
@@ -95,7 +66,7 @@ const auraTopics = [
   [/real estate|own the ground|property/, "Own the Ground is a $199 manual on comparing markets, evaluating properties, and planning development. It includes practice materials and templates.", "/built-different/#real-estate", "Explore Own the Ground"],
   [/finance|investment|wealth management/, "Finance, Investment & Wealth Management is a $199 manual on financial planning, investment evaluation, and capital allocation. The 22-page printable companion workbook is included at no additional charge at launch.", "/built-different/#finance", "Explore the finance manual"],
   [/manifest different|law of attraction/, "Manifest Different is a $99 ebook on turning goals into measurable habits, with planning and review templates.", "/built-different/#ebooks", "Browse ebooks"],
-  [/ownership structures|business structures|entity comparison/, "The Business Ownership Structures Guide is a $99 ebook comparing U.S. business structures, with selection and formation exercises.", "/built-different/#ebooks", "Browse ebooks"],
+  [/ownership structures|business structures|entity comparison|business toolkit/, "The Business Ownership Structures Guide is a $99 ebook comparing U.S. business structures, with an 82-page, 365-day companion workbook and 20-page Business Ownership Structures Toolkit included at no additional charge.", "/built-different/#ebooks", "Browse ebooks"],
   [/millionaire by design/, "Millionaire by Design is a $99 ebook on earning and retaining profit and building lasting wealth, with worksheets and action plans.", "/built-different/#ebooks", "Browse ebooks"],
   [/roots\s*(?:&|and)\s*royalty|music|album|tracklist|songs?|chorus|listen/, "Roots & Royalty is a 13-track digital album priced at $49.99. You can find the tracklist and available previews on the Music page. Full downloads are intended for purchasers when checkout opens.", "/music/", "Explore Roots & Royalty"],
   [/fashion|boutique|clothing|retail/, "Classiiee Cookiiee's luxury fashion collection is planned for a future release. Visit the shop for updates.", "/shop/", "Visit the shop"],
@@ -114,9 +85,9 @@ function auraAnswers(message) {
     answers.push([null, "The Royal Bag lets you review your selections. This storefront is in prelaunch preview and live checkout is currently unavailable.", "/cart/", "Visit The Royal Bag"]);
   }
   const asksCatalog = /\b(?:prices?|pricing|cost|how much|products|catalog|what do you sell|built different)\b/.test(question);
-  const asksCategories = /\b(?:manuals?|e-?books?|worksheets?|templates?|bundles?)\b/.test(question);
+  const asksCategories = /\b(?:manuals?|e-?books?|worksheets?|templates?|toolkits?|bundles?)\b/.test(question);
   if ((asksCatalog && !answers.length) || (asksCategories && (!answers.length || /included|bundle|compare|difference/.test(question)))) {
-    answers.push([null, "Built Different manuals are $199 each and ebooks are $99 each, with matching worksheets and templates included at launch. The standalone worksheets and templates collection is $74.99. Roots & Royalty is $49.99.", "/built-different/", "Browse Built Different resources"]);
+    answers.push([null, "Built Different manuals are $199 each and ebooks are $99 each, with matching worksheets and templates included at launch. The Business Ownership Structures Toolkit is included with the $99 ownership guide; standalone worksheets are no longer offered. Roots & Royalty is $49.99.", "/built-different/", "Browse Built Different resources"]);
   }
   return answers.length ? answers : [[null, "I don’t have a confirmed answer to that question. Our customer support team can help you with the details.", "/support/#contact-support", "Contact customer support"]];
 }
