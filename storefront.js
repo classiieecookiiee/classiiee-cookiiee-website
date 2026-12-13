@@ -1,12 +1,12 @@
 
 const cartKey = "cc-demo-vendor-guide";
 const albumKey = "cc-roots-royalty-album";
-const additionalProducts = [["cc-real-estate","Own the Ground",19900],["cc-finance","Finance, Investment & Wealth Management",19900],["cc-manifest","Manifest Different",9900],["cc-ownership","The Business Ownership Structures Guide",9900],["cc-millionaire","Millionaire by Design",9900]];
+const additionalProducts = [["cc-real-estate","Own the Ground",19900],["cc-finance","Finance, Investment & Wealth Management",19900],["cc-manifest","Manifest Different",9900],["cc-ownership","The Business Ownership Structures Guide",9900],["cc-millionaire","Millionaire by Design",9900],["cc-business-toolkit","Business Ownership Structures Toolkit",7900]];
 function renderCart() {
   sessionStorage.removeItem("cc-demo-worksheet-bundle");
   sessionStorage.removeItem("cc-demo-bundle-selection");
   const items = [];
-  if (sessionStorage.getItem(albumKey) === "1") items.push({label: "Roots & Royalty · Full digital album", cents: 4999});
+  if (sessionStorage.getItem(albumKey) === "1") items.push({label: "Roots & Royalty · Full digital album", cents: 4900});
   if (sessionStorage.getItem(cartKey) === "1") items.push({label: "Ultimate Vendor Master Guide", cents: 19900});
   for (const [key,label,cents] of additionalProducts) if (sessionStorage.getItem(key) === "1") items.push({label,cents});
   document.getElementById("count").textContent = String(items.length);
@@ -66,9 +66,10 @@ const auraTopics = [
   [/real estate|own the ground|property/, "Own the Ground is a $199 manual on comparing markets, evaluating properties, and planning development. It includes practice materials and templates.", "/built-different/#real-estate", "Explore Own the Ground"],
   [/finance|investment|wealth management/, "Finance, Investment & Wealth Management is a $199 manual on financial planning, investment evaluation, and capital allocation. The 22-page printable companion workbook is included at no additional charge at launch.", "/built-different/#finance", "Explore the finance manual"],
   [/manifest different|law of attraction/, "Manifest Different is a $99 ebook on turning goals into measurable habits, with planning and review templates.", "/built-different/#ebooks", "Browse ebooks"],
-  [/ownership structures|business structures|entity comparison|business toolkit/, "The Business Ownership Structures Guide is a $99 ebook comparing U.S. business structures, with an 82-page, 365-day companion workbook and 20-page Business Ownership Structures Toolkit included at no additional charge.", "/built-different/#ebooks", "Browse ebooks"],
+  [/business toolkit|ownership structures toolkit/, "The Business Ownership Structures Toolkit is a separately sold $79 product with reusable business planning, formation, ownership, compliance and succession templates. No other purchase is required.", "/built-different/#business-toolkit", "Explore the Business Toolkit"],
+  [/ownership structures|business structures|entity comparison/, "The Business Ownership Structures Guide is a $99 ebook comparing U.S. business structures. Matching worksheets and its 82-page, 365-day companion workbook are included at no additional charge. The Business Toolkit is sold separately for $79.", "/built-different/#ebooks", "Browse ebooks"],
   [/millionaire by design/, "Millionaire by Design is a $99 ebook on earning and retaining profit and building lasting wealth, with worksheets and action plans.", "/built-different/#ebooks", "Browse ebooks"],
-  [/roots\s*(?:&|and)\s*royalty|music|album|tracklist|songs?|chorus|listen/, "Roots & Royalty is a 13-track digital album priced at $49.99. You can find the tracklist and available previews on the Music page. Full downloads are intended for purchasers when checkout opens.", "/music/", "Explore Roots & Royalty"],
+  [/roots\s*(?:&|and)\s*royalty|music|album|tracklist|songs?|chorus|listen/, "Roots & Royalty is a 13-track digital album priced at $49.00. You can find the tracklist and available previews on the Music page. Full downloads are intended for purchasers when checkout opens.", "/music/", "Explore Roots & Royalty"],
   [/fashion|boutique|clothing|retail/, "Classiiee Cookiiee's luxury fashion collection is planned for a future release. Visit the shop for updates.", "/shop/", "Visit the shop"],
   [/vip|subscribe|newsletter|email list/, "VIP registration is complimentary. Submit your email and follow the confirmation instructions to complete signup.", "https://manage.kmail-lists.com/subscriptions/subscribe?a=XEMjRK&g=WAXvhw", "Join the VIP list"],
   [/launch|release date/, "The official website launch is scheduled for January 28, 2027.", "/", "Visit the homepage"],
@@ -87,7 +88,7 @@ function auraAnswers(message) {
   const asksCatalog = /\b(?:prices?|pricing|cost|how much|products|catalog|what do you sell|built different)\b/.test(question);
   const asksCategories = /\b(?:manuals?|e-?books?|worksheets?|templates?|toolkits?|bundles?)\b/.test(question);
   if ((asksCatalog && !answers.length) || (asksCategories && (!answers.length || /included|bundle|compare|difference/.test(question)))) {
-    answers.push([null, "Built Different manuals are $199 each and ebooks are $99 each, with matching worksheets and templates included at launch. The Business Ownership Structures Toolkit is included with the $99 ownership guide; standalone worksheets are no longer offered. Roots & Royalty is $49.99.", "/built-different/", "Browse Built Different resources"]);
+    answers.push([null, "Built Different manuals are $199 each and ebooks are $99 each, with matching worksheets and templates included at launch. Worksheets come included with manuals and ebooks; no standalone worksheets or bundles are sold. The Business Toolkit is a separate $79 product. Roots & Royalty is $49.00.", "/built-different/", "Browse Built Different resources"]);
   }
   return answers.length ? answers : [[null, "I don’t have a confirmed answer to that question. Our customer support team can help you with the details.", "/support/#contact-support", "Contact customer support"]];
 }
