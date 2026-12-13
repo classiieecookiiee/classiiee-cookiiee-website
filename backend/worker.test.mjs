@@ -1,6 +1,6 @@
 import test from "node:test";import assert from "node:assert/strict";import worker,{launchGate,LAUNCH_AT} from "./worker.mjs";import {quote,publicCatalog} from "./catalog.mjs";
 test("checkout gate requires production, approval and date",()=>{assert.equal(launchGate({APP_ENV:"production",CHECKOUT_ENABLED:"true"},LAUNCH_AT-1),false);assert.equal(launchGate({APP_ENV:"preview",CHECKOUT_ENABLED:"true"},LAUNCH_AT),false);assert.equal(launchGate({APP_ENV:"production",CHECKOUT_ENABLED:"true"},LAUNCH_AT),true);});
-test("price and referral",()=>{assert.equal(quote(["millionaire-by-design"]).total,9405);assert.equal(quote(["millionaire-by-design"],true).total,8910);assert.equal(quote(["tech-workbook"]).total,7124);});
+test("full retail pricing regardless of legacy referral flag",()=>{assert.equal(quote(["millionaire-by-design"]).total,9900);assert.equal(quote(["millionaire-by-design"],true).total,9900);assert.equal(quote(["tech-workbook"]).total,7499);});
 test("overlap and held products",()=>{assert.throws(()=>quote(["tech","tech-workbook"]));assert.throws(()=>quote(["finance-workbook"]));assert.throws(()=>quote(["tech","tech"]));});
 test("public catalog excludes private paths",()=>{assert.equal(publicCatalog.length,20);assert.ok(publicCatalog.every(p=>!Object.hasOwn(p,"files")));});
 test("purchase and download fail closed",async()=>{for(const path of ["/api/checkout","/api/download/tech","/api/sandbox/create"]){const r=await worker.fetch(new Request("https://example.test"+path),{});assert.equal(r.status,503);}});
