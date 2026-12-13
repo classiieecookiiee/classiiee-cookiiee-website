@@ -11,16 +11,6 @@ export const products=[
     ]
   },
   {
-    "id": "millionaire-by-design-workbook",
-    "title": "Millionaire by Design — Companion Workbook",
-    "priceCents": 7499,
-    "category": "education",
-    "ready": true,
-    "files": [
-      "Workbooks/Millionaire_by_Design_Workbook.pdf"
-    ]
-  },
-  {
     "id": "manifest-different",
     "title": "Manifest Different",
     "priceCents": 9900,
@@ -32,50 +22,26 @@ export const products=[
     ]
   },
   {
-    "id": "manifest-different-workbook",
-    "title": "Manifest Different — Companion Workbook",
-    "priceCents": 7499,
-    "category": "education",
-    "ready": true,
-    "files": [
-      "Workbooks/Manifest_Different_Personal_Contracts_Workbook.pdf"
-    ]
-  },
-  {
     "id": "ownership-structures",
     "title": "Business Ownership Structures Guide",
     "priceCents": 9900,
     "category": "education",
-    "ready": false,
+    "ready": true,
     "files": [
-      "ebooks/Built-Different-Business-Ownership-Structures-Guide.pdf"
+      "ebooks/Built-Different-Business-Ownership-Structures-Guide.pdf",
+      "Workbooks/Business-Ownership-Structures-Companion-Workbook.pdf"
     ]
-  },
-  {
-    "id": "ownership-structures-workbook",
-    "title": "Business Ownership Structures Guide — Companion Workbook",
-    "priceCents": 7499,
-    "category": "education",
-    "ready": false,
-    "files": []
   },
   {
     "id": "finance",
-    "title": "Finance, Investment & Management",
+    "title": "Finance, Investment & Wealth Management",
     "priceCents": 19900,
     "category": "education",
-    "ready": false,
+    "ready": true,
     "files": [
-      "Manuals/Finance, Investment, Management Manual.pdf"
+      "Manuals/Finance, Investment, Management Manual.pdf",
+      "Workbooks/Finance, Investment, Management Workbook.pdf"
     ]
-  },
-  {
-    "id": "finance-workbook",
-    "title": "Finance, Investment & Management — Companion Workbook",
-    "priceCents": 7499,
-    "category": "education",
-    "ready": false,
-    "files": []
   },
   {
     "id": "contracts",
@@ -85,16 +51,6 @@ export const products=[
     "ready": true,
     "files": [
       "Manuals/Build The Company That Wins The Contracts.pdf",
-      "Workbooks/Contract_Winning_Companion_Workbook.pdf"
-    ]
-  },
-  {
-    "id": "contracts-workbook",
-    "title": "Build the Company That Wins the Contracts — Companion Workbook",
-    "priceCents": 7499,
-    "category": "education",
-    "ready": true,
-    "files": [
       "Workbooks/Contract_Winning_Companion_Workbook.pdf"
     ]
   },
@@ -110,16 +66,6 @@ export const products=[
     ]
   },
   {
-    "id": "healthcare-workbook",
-    "title": "Health Care Blueprint — Companion Workbook",
-    "priceCents": 7499,
-    "category": "education",
-    "ready": true,
-    "files": [
-      "Workbooks/Healthcare_Blueprint_Workbook.pdf"
-    ]
-  },
-  {
     "id": "real-estate",
     "title": "Own the Ground — Real Estate",
     "priceCents": 19900,
@@ -131,16 +77,6 @@ export const products=[
     ]
   },
   {
-    "id": "real-estate-workbook",
-    "title": "Own the Ground — Real Estate — Companion Workbook",
-    "priceCents": 7499,
-    "category": "education",
-    "ready": true,
-    "files": [
-      "Workbooks/Real_Estate_Empire_Workbook.pdf"
-    ]
-  },
-  {
     "id": "vendors",
     "title": "Ultimate Vendors Guide",
     "priceCents": 19900,
@@ -148,19 +84,6 @@ export const products=[
     "ready": true,
     "files": [
       "Manuals/Ultimate_Vendors_Guide_Clickable_Shop_Links.pdf",
-      "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q1.pdf",
-      "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q2.pdf",
-      "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q3.pdf",
-      "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q4.pdf"
-    ]
-  },
-  {
-    "id": "vendors-workbook",
-    "title": "Ultimate Vendors Guide — Companion Workbook",
-    "priceCents": 7499,
-    "category": "education",
-    "ready": true,
-    "files": [
       "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q1.pdf",
       "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q2.pdf",
       "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q3.pdf",
@@ -182,19 +105,6 @@ export const products=[
     ]
   },
   {
-    "id": "counsel-workbook",
-    "title": "The Counsel Empire — Companion Workbook",
-    "priceCents": 7499,
-    "category": "education",
-    "ready": true,
-    "files": [
-      "Workbooks/Counsel_Empire_Workbook_Q1.pdf",
-      "Workbooks/Counsel_Empire_Workbook_Q2.pdf",
-      "Workbooks/Counsel_Empire_Workbook_Q3.pdf",
-      "Workbooks/Counsel_Empire_Workbook_Q4.pdf"
-    ]
-  },
-  {
     "id": "tech",
     "title": "The Tech Empire",
     "priceCents": 19900,
@@ -209,16 +119,23 @@ export const products=[
     ]
   },
   {
-    "id": "tech-workbook",
-    "title": "The Tech Empire — Companion Workbook",
-    "priceCents": 7499,
+    "id": "business-toolkit",
+    "title": "Business Ownership Structures Toolkit",
+    "priceCents": 7900,
     "category": "education",
     "ready": true,
     "files": [
-      "Workbooks/Tech_Empire_Workbook_Q1.pdf",
-      "Workbooks/Tech_Empire_Workbook_Q2.pdf",
-      "Workbooks/Tech_Empire_Workbook_Q3.pdf",
-      "Workbooks/Tech_Empire_Workbook_Q4.pdf"
+      "Workbooks/Business Toolkit.pdf"
+    ]
+  },
+  {
+    "id": "roots-royalty-album",
+    "title": "Roots & Royalty",
+    "priceCents": 4900,
+    "category": "music",
+    "ready": true,
+    "files": [
+      "Music/Roots-and-Royalty-Full-Album.zip"
     ]
   }
 ];
