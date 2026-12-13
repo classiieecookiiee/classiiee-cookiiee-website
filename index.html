@@ -9,9 +9,12 @@
 <script defer src="/storefront.js"></script>
 <script defer src="/daily-affirmation.js"></script>
 <script>
-const previousSections = {"#built":"/built-different/","#shop":"/shop/","#music":"/music/","#about":"/about/","#support":"/support/","#cart":"/cart/"};
+const previousSections = {"#built":"/built-different/","#shop":"/shop/","#music":"/music/","#about":"/about/","#story":"/about/#story","#support":"/support/","#cart":"/cart/"};
 const destination = previousSections[location.hash];
-if (destination) location.replace(destination + location.search);
+if (destination) {
+  const [path, anchor] = destination.split("#");
+  location.replace(path + location.search + (anchor ? "#" + anchor : ""));
+}
 </script>
 </head>
 <body>
@@ -37,12 +40,11 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 
 <main class="homepage">
 <section class="wrap home-hero">
-<div><p class="eyebrow">Culture, love &amp; learning</p><h1>Make something your family can build on.</h1><p>I’m Cookiee. I created this space for people building something of their own between shifts, after the kids go to bed, or in whatever time they can make. Come for the music, find something worth learning, and take it back to your people.</p><div class="actions"><a class="button" href="#vip">Join the VIP List</a><a href="#story">Read my story</a></div></div>
+<div><p class="eyebrow">Culture, love &amp; learning</p><h1>Make something your family can build on.</h1><p>Explore Built Different guides and worksheets, discover Classiiee Cookiiee Music, and bring what you learn back to your people.</p><div class="actions"><a class="button" href="#vip">Join the VIP List</a><a href="/about/#story">Read my story</a></div></div>
 <figure><img src="/assets/classiiee-home-portrait.webp" fetchpriority="high" alt="Classiiee Cookiiee in a royal-blue outfit on the cover of It’s A Classiiee Thing"></figure>
 </section>
 <section class="daily" aria-labelledby="daily-title"><div class="wrap"><p class="eyebrow" id="theme">God</p><h2 id="daily-title">Daily affirmation</h2><blockquote id="affirmation" aria-live="polite">I thank God for what I have. I’m learning to grow it with care so my family has something to build on.</blockquote></div></section>
-<section class="wrap"><div class="story" id="story"><p class="eyebrow">A note from Cookiee</p><h2>I’m building this in real life, right alongside you.</h2><p>I’ve served in the Army, raised a family, worked shifts, and made music. Some days, building a business means getting one thing done before it’s time to get ready for work again. I know how much it matters to have someone explain the next step plainly.</p><p>That’s what I want to give you here. A guide you can sit down and use. A song you’ll turn up with your cousins. A reminder to thank God for what you have and handle it with care. I want us to pass down what we learn while we’re still here to teach it.</p><p class="signature">With love, Cookiee</p></div></section>
-<section class="catalog"><div class="wrap"><h2>Find your place here.</h2><div class="grid"><article class="home-card" id="built"><h3>Built Different</h3><p>Start with a question you can use. If your family had to run your business for a week, what would they need written down? Explore Classiiee Cookiiee’s manuals, ebooks, and worksheets for turning those answers into a plan.</p><a href="/built-different/">Explore the educational collection</a></article><article class="home-card" id="music"><h3>Roots &amp; Royalty</h3><p>Some family stories come out when the music comes on. Roots &amp; Royalty is my love letter to the people, places, and sounds that shaped me.</p><a href="/music/">Explore Classiiee Cookiiee Music</a></article></div></div></section>
+<section class="catalog"><div class="wrap"><h2>Find your place here.</h2><div class="grid"><article class="home-card" id="built"><h3>Built Different</h3><p>Start with a question you can use. If your family had to run your business for a week, what would they need written down? Explore Classiiee Cookiiee’s manuals, ebooks, and worksheets for turning those answers into a plan.</p><a href="/built-different/">Explore the educational collection</a></article><article class="home-card" id="music"><h3>Roots &amp; Royalty</h3><p>Some family stories come out when the music comes on. Roots &amp; Royalty celebrates the people, places, and sounds that shaped Classiiee Cookiiee.</p><a href="/music/">Explore Classiiee Cookiiee Music</a></article></div></div></section>
 <section class="wrap vip" id="vip"><p class="eyebrow" id="launch">Official launch · January 29, 2027</p><h2>Let me save you a seat.</h2><p>Join my VIP list for notes from me, previews of new music, and a first look at what’s coming from Classiiee Cookiiee.</p><a class="button" href="https://manage.kmail-lists.com/subscriptions/subscribe?a=XEMjRK&amp;g=WAXvhw">Join the VIP List</a><p class="vip-details">Complimentary membership. Confirm your subscription by email. Unsubscribe anytime.</p></section>
 </main>
 
