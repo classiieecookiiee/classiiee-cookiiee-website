@@ -70,3 +70,25 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em
 }
 
 @media(max-width:700px){#aura-launch{font-size:12px;padding:8px 12px;min-height:44px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:24px}#aura{bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+
+.terms{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1.3rem;padding:1rem 0;border:0}
+.terms a,.policy a{color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
+.terms a{padding:.55rem 0;font-size:.95rem}
+footer .terms a{color:white}
+footer .terms{padding-bottom:4rem}
+.terms [aria-current]{color:var(--purple);text-decoration-color:var(--rose);text-decoration-thickness:3px}
+.payment .terms{justify-content:start;border-bottom:1px solid var(--rose)}
+.payment .terms strong{width:100%}
+.policy{max-width:49rem;padding:0 1.2rem 3rem;margin:auto;line-height:1.7;overflow-wrap:anywhere}
+.policy h1{font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.1}
+.policy h2{font-size:clamp(1.5rem,4vw,1.9rem);line-height:1.25;margin:2em 0 .6em;scroll-margin-top:1rem}
+.policy .draft{color:var(--purple);border-left:4px solid var(--gold);padding:.5rem 1rem}
+.policy details{background:#fcf7fb;padding:1rem;margin:1.6rem 0}
+.policy summary{cursor:pointer;font-weight:bold;color:var(--purple)}
+.policy li{margin:.55rem 0}
+.policy-table{overflow-x:auto}
+.policy table{border-collapse:collapse;font-size:.95rem}
+.policy th,.policy td{padding:.75rem;text-align:left;vertical-align:top;border:1px solid #dfc3bf}
+.policy th{background:var(--purple);color:white}
+@media(max-width:600px){.policy table{min-width:34rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

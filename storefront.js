@@ -62,6 +62,9 @@ function clearCart() {
   renderCart();
 }
 const auraTopics = [
+  [/privacy|personal data|cookies?\b/, "Read how we handle your information and how to make a privacy request.", "/policies/privacy/", "Draft Privacy Policy"],
+  [/shipping|tracking|delivery|pre-?orders?/, "Review delivery, delays and missing packages.", "/policies/shipping/", "Draft Shipping Policy"],
+  [/policies|customer policy|refund|return|fraud|real estate/, "Review purchases, returns, fraud reviews and property inquiries.", "/policies/", "Draft Customer Policies"],
   [/vendor|sourcing|wholesale/, "The Ultimate Vendor Master Guide covers Black-owned and Black-founded luxury vendors and wholesale planning. It is $199.", "/built-different/#guide", "Explore the vendor guide"],
   [/real estate|own the ground|property/, "Own the Ground is a $199 manual on comparing markets, evaluating properties, and planning development. It includes practice materials and templates.", "/built-different/#real-estate", "Explore Own the Ground"],
   [/finance|investment|wealth management/, "Finance, Investment & Wealth Management is a $199 manual on financial planning, investment evaluation, and capital allocation. The 22-page printable companion workbook is included at no additional charge at launch.", "/built-different/#finance", "Explore the finance manual"],
@@ -122,13 +125,16 @@ if (auraForm) {
   handoff.textContent = "Contact customer support";
   const footer = document.createElement("p");
   footer.className = "aura-support";
-  footer.append(handoff);
+  const privacy = document.createElement("a");
+  privacy.href = "/policies/privacy/";
+  privacy.textContent = "Privacy Policy";
+  footer.append(handoff, " · ", privacy);
   auraForm.after(footer);
 }
 
 /* Site-wide VIP invitation; registration is handled by the existing hosted form. */
 (function vipInvitation(){
-  if (/^\/(payment|checkout|cart)(\/|$)/i.test(location.pathname)) return;
+  if (/^\/(payment|checkout|cart|policies)(\/|$)/i.test(location.pathname)) return;
   const seenKey = "cc-vip-invitation-seen";
   const hasSeen = () => {
     try { if (localStorage.getItem(seenKey) === "1") return true; } catch {}
@@ -145,7 +151,7 @@ if (auraForm) {
   const dialog=document.createElement("dialog");
   dialog.setAttribute("aria-labelledby","vip-title");
   dialog.style.cssText="width:min(92vw,460px);max-height:85vh;overflow:auto;border:1px solid #B76E79;border-radius:16px;padding:28px;background:#fff;color:#280137;text-align:center;box-shadow:0 20px 70px #28013744";
-  dialog.innerHTML=`<button type="button" data-vip-close aria-label="Close VIP invitation" style="float:right;background:transparent;color:#280137;border:0;font-size:26px;cursor:pointer">×</button><p style="clear:both;color:#8b4653;letter-spacing:2px;font-size:12px">CLASSIIEE COOKIIEE · VIP</p><h2 id="vip-title" style="font-family:Georgia,serif;color:#280137">Your Next Chapter Begins Here.</h2><hr style="border:0;border-top:2px solid #FFBC00;width:80px"><p>You deserve a life filled with purpose, prosperity, confidence, and luxury.</p><p>Join our exclusive VIP community and be among the first to discover new ebooks and manuals, business and generational wealth insights, exclusive offers, music releases, and future luxury fashion collections.</p><a href="https://manage.kmail-lists.com/subscriptions/subscribe?a=XEMjRK&amp;g=WAXvhw" style="display:block;background:#033BF1;color:white;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold">Subscribe to Our Email List</a><button type="button" data-vip-close style="background:transparent;color:#280137;border:0;text-decoration:underline;padding:14px;cursor:pointer">Maybe later — continue exploring</button><p style="font-size:12px">Complimentary membership. Unsubscribe anytime.</p><p style="font-family:Georgia,serif;font-style:italic">Built Different. Live Classiiee. Leave a Legacy.</p>`;
+  dialog.innerHTML=`<button type="button" data-vip-close aria-label="Close VIP invitation" style="float:right;background:transparent;color:#280137;border:0;font-size:26px;cursor:pointer">×</button><p style="clear:both;color:#8b4653;letter-spacing:2px;font-size:12px">CLASSIIEE COOKIIEE · VIP</p><h2 id="vip-title" style="font-family:Georgia,serif;color:#280137">Your Next Chapter Begins Here.</h2><hr style="border:0;border-top:2px solid #FFBC00;width:80px"><p>You deserve a life filled with purpose, prosperity, confidence, and luxury.</p><p>Join our exclusive VIP community and be among the first to discover new ebooks and manuals, business and generational wealth insights, exclusive offers, music releases, and future luxury fashion collections.</p><a href="https://manage.kmail-lists.com/subscriptions/subscribe?a=XEMjRK&amp;g=WAXvhw" style="display:block;background:#033BF1;color:white;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold">Subscribe to Our Email List</a><button type="button" data-vip-close style="background:transparent;color:#280137;border:0;text-decoration:underline;padding:14px;cursor:pointer">Maybe later — continue exploring</button><p style="font-size:12px">Complimentary membership. Unsubscribe anytime. <a href="/policies/privacy/">Privacy Policy</a></p><p style="font-family:Georgia,serif;font-style:italic">Built Different. Live Classiiee. Leave a Legacy.</p>`;
   const style=document.createElement("style");style.textContent="dialog[aria-labelledby=vip-title]::backdrop{background:rgba(40,1,55,.55)}";document.head.append(style);
   document.body.append(dialog);
   dialog.querySelectorAll("[data-vip-close]").forEach(b=>b.addEventListener("click",()=>dialog.close()));
