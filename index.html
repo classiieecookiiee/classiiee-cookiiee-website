@@ -35,11 +35,13 @@ q=q.toLowerCase();
 const help='Please contact Customer care for human assistance.';
 if(/receipt|broken|download|existing order|refund|charged|payment failed/.test(q))return 'For help with an existing order, receipt or download, '+help;
 if(/licen[cs]|transfer|resell|copyright/.test(q))return 'I cannot confirm licensing or transfer permissions. '+help;
-if(/buy|purchase|checkout|pre[- ]?order|before|when.*launch/.test(q)){let state;try{state=(await load()).checkoutAvailable}catch{}return state===true?'Checkout is reported available. Review your Royal Bag.':state===false?'Checkout is currently closed.'+(now<Date.parse('2027-01-28T00:00:00-07:00')?' Scheduled launch: January 28, 2027, midnight Arizona time.':''):'I cannot verify checkout availability right now. '+help;}
+if(/price|cost|how much|pricing/.test(q)&&!/vendor|supplier guide|toolkit|ebook|millionaire by design|manifest different|ownership structures guide|manual|music|album|roots.*royalty|discount|coupon|referral|promotion/.test(q))return 'Ebooks $199; manuals $299; Ultimate Vendors Guide $399; Business Toolkit $99; albums $49. Matching companion worksheets are included with publications. No automatic discounts.';
+if(!/price|cost|how much|pricing/.test(q)&&/buy|purchase|checkout|pre[- ]?order|before|when.*launch/.test(q)){let state;try{state=(await load()).checkoutAvailable}catch{}return state===true?'Checkout is reported available. Review your Royal Bag.':state===false?'Checkout is currently closed.'+(now<Date.parse('2027-01-28T00:00:00-07:00')?' Scheduled launch: January 28, 2027, midnight Arizona time.':''):'I cannot verify checkout availability right now. '+help;}
 if(/discount|coupon|referral|promotion/.test(q))return 'Full retail prices apply. There are no standing discounts. Only founder-approved dated promotions apply.';
-if(/ebook|millionaire by design/.test(q))return 'Ebooks are $99 with matching worksheets included.';
-if(/manual/.test(q))return 'Manuals are $199 with matching worksheets included.';
-if(/toolkit/.test(q))return 'The Business Toolkit is $79, sold separately.';
+if(/vendor|supplier guide/.test(q))return 'The Ultimate Vendors Guide is $399 with its matching worksheets included.';
+if(/toolkit/.test(q))return 'The Business Toolkit is $99, sold separately.';
+if(/ebook|millionaire by design|manifest different|ownership structures guide/.test(q))return 'Ebooks are $199 with matching worksheets included.';
+if(/manual/.test(q))return 'Manuals are $299 with matching worksheets included. The Ultimate Vendors Guide is $399.';
 if(/music|album|roots.*royalty/.test(q))return 'Albums are $49 at full retail price.';
 if(/built different|company|brand/.test(q))return 'Classiiee Cookiiee LLC is the company; Classiiee Cookiiee is the brand. Built Different is our education and merchandise slogan.';
 return 'I do not have a verified answer to that question. '+help;

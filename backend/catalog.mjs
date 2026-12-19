@@ -2,7 +2,7 @@ export const products=[
   {
     "id": "millionaire-by-design",
     "title": "Millionaire by Design",
-    "priceCents": 9900,
+    "priceCents": 19900,
     "category": "education",
     "ready": true,
     "files": [
@@ -13,7 +13,7 @@ export const products=[
   {
     "id": "manifest-different",
     "title": "Manifest Different",
-    "priceCents": 9900,
+    "priceCents": 19900,
     "category": "education",
     "ready": true,
     "files": [
@@ -24,7 +24,7 @@ export const products=[
   {
     "id": "ownership-structures",
     "title": "Business Ownership Structures Guide",
-    "priceCents": 9900,
+    "priceCents": 19900,
     "category": "education",
     "ready": true,
     "files": [
@@ -35,7 +35,7 @@ export const products=[
   {
     "id": "finance",
     "title": "Finance, Investment & Wealth Management",
-    "priceCents": 19900,
+    "priceCents": 29900,
     "category": "education",
     "ready": true,
     "files": [
@@ -46,7 +46,7 @@ export const products=[
   {
     "id": "contracts",
     "title": "Build the Company That Wins the Contracts",
-    "priceCents": 19900,
+    "priceCents": 29900,
     "category": "education",
     "ready": true,
     "files": [
@@ -57,7 +57,7 @@ export const products=[
   {
     "id": "healthcare",
     "title": "Health Care Blueprint",
-    "priceCents": 19900,
+    "priceCents": 29900,
     "category": "education",
     "ready": true,
     "files": [
@@ -68,7 +68,7 @@ export const products=[
   {
     "id": "real-estate",
     "title": "Own the Ground — Real Estate",
-    "priceCents": 19900,
+    "priceCents": 29900,
     "category": "education",
     "ready": true,
     "files": [
@@ -79,7 +79,7 @@ export const products=[
   {
     "id": "vendors",
     "title": "Ultimate Vendors Guide",
-    "priceCents": 19900,
+    "priceCents": 39900,
     "category": "education",
     "ready": true,
     "files": [
@@ -93,7 +93,7 @@ export const products=[
   {
     "id": "counsel",
     "title": "The Counsel Empire",
-    "priceCents": 19900,
+    "priceCents": 29900,
     "category": "education",
     "ready": true,
     "files": [
@@ -107,7 +107,7 @@ export const products=[
   {
     "id": "tech",
     "title": "The Tech Empire",
-    "priceCents": 19900,
+    "priceCents": 29900,
     "category": "education",
     "ready": true,
     "files": [
@@ -121,7 +121,7 @@ export const products=[
   {
     "id": "business-toolkit",
     "title": "Business Ownership Structures Toolkit",
-    "priceCents": 7900,
+    "priceCents": 9900,
     "category": "education",
     "ready": true,
     "files": [

@@ -16,7 +16,7 @@ export async function createOrder(req,env,user,json){
  const files=new Set(owned.results.flatMap(x=>products.find(p=>p.id===x.product_id)?.files||[]));
  if(q.ids.some(id=>products.find(p=>p.id===id).files.some(key=>files.has(key))))return json({error:"A selected resource is already in your library."},409);
  const id=crypto.randomUUID(),writes=[db.prepare("INSERT INTO orders(id,customer_id,subtotal_cents,discount_cents,total_cents) VALUES(?,?,?,?,?)").bind(id,user.id,q.subtotal,q.discount,q.total)];
- for(const pid of q.ids){const p=products.find(x=>x.id===pid);writes.push(db.prepare("INSERT INTO products(id,title,price_cents,active) VALUES(?,?,?,0) ON CONFLICT(id) DO NOTHING").bind(pid,p.title,p.priceCents),db.prepare("INSERT INTO order_items(order_id,product_id,unit_price_cents) VALUES(?,?,?)").bind(id,pid,p.priceCents));}
+ for(const pid of q.ids){const p=products.find(x=>x.id===pid);writes.push(db.prepare("INSERT INTO products(id,title,price_cents,active) VALUES(?,?,?,0) ON CONFLICT(id) DO UPDATE SET title=excluded.title,price_cents=excluded.price_cents").bind(pid,p.title,p.priceCents),db.prepare("INSERT INTO order_items(order_id,product_id,unit_price_cents) VALUES(?,?,?)").bind(id,pid,p.priceCents));}
  await db.batch(writes);
  const result=await call(env,"/v2/checkout/orders",{intent:"CAPTURE",purchase_units:[{reference_id:id,amount:{currency_code:"USD",value:money(q.total)}}],payment_source:{paypal:{experience_context:{shipping_preference:"NO_SHIPPING",user_action:"PAY_NOW",return_url:new URL("/bag.html",env.APP_ORIGIN).href,cancel_url:new URL("/bag.html",env.APP_ORIGIN).href}}}},id);
  if(!/^[A-Z0-9-]{5,40}$/.test(result.id||""))throw Error("Invalid order.");
