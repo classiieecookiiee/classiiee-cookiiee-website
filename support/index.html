@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support | Classiiee Cookiiee</title>
-<link rel="stylesheet" href="/storefront.css">
-<script defer src="/storefront.js?v=pricing-20261219"></script>
-</head>
+<link rel="stylesheet" href="/storefront.css?v=cousin-20261219">
+<script defer src="/storefront.js?v=cousin-20261219"></script>
+<link rel="stylesheet" href="/cousin.css?v=20261219"><script defer src="/cousin.js?v=20261219" data-mode="public"></script></head>
 <body>
 <div class="topbar">
 An Elevated Lifestyle. A Built Different Legacy.
@@ -30,9 +30,9 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 
 <main>
 <section id="support" class="center">
-<h1>Meet AURA</h1>
+<h1>Meet Cousin</h1>
 <p>Your Classiiee Cookiiee digital concierge.</p>
-<button onclick="openAura()">Chat with AURA</button>
+<button type="button" data-cousin-open>Chat with Cousin</button>
 </section>
 <section id="contact-support" class="center" aria-labelledby="contact-heading">
 <h2 id="contact-heading">Contact customer support</h2>
@@ -48,23 +48,7 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 <small>Copyright 2026 Classiiee Cookiiee.</small>
 </footer>
 
-<button id="aura-launch" onclick="openAura()" aria-label="Open AURA chat">
-Chat with AURA
-</button>
 
-<div id="aura" hidden>
-<div class="chathead">
-<strong>AURA | Customer Concierge</strong>
-<button onclick="closeAura()" aria-label="Close chat">&times;</button>
-</div>
-<div id="messages" aria-live="polite">
-<p><strong>AURA:</strong> Welcome to Classiiee Cookiiee. Ask me about products, prices, or how to get help.</p>
-</div>
-<form class="chatform" onsubmit="sendMessage(event)">
-<input id="message" placeholder="Ask AURA..." aria-label="Your message" autocomplete="off" maxlength="500" required>
-<button type="submit">Send</button>
-</form>
-</div>
 
 
 </body>

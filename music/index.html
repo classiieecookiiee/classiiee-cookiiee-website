@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Music | Classiiee Cookiiee</title>
-<link rel="stylesheet" href="/storefront.css">
-<script defer src="/storefront.js?v=pricing-20261219"></script>
+<link rel="stylesheet" href="/storefront.css?v=cousin-20261219">
+<script defer src="/storefront.js?v=cousin-20261219"></script>
 <style>
 .album-tracks { max-width: 34rem; margin: 2rem auto; text-align: left; }
 .album-tracks li { padding: .85rem .25rem; border-bottom: 1px solid #ddd; }
 .album-tracks audio { display: block; width: 100%; margin-top: .5rem; }
 .music-story{max-width:960px;margin:auto;padding:clamp(20px,5vw,64px);color:#010203;background:#fff}.music-story h1{font-size:clamp(2.5rem,7vw,5rem);color:#280137;line-height:1.1}.music-kicker{letter-spacing:.13em;font-size:.8rem;color:#280137}.music-intro{max-width:650px;margin:1.5rem auto;line-height:1.8}.music-offer{border:1px solid #B76E79;padding:clamp(18px,4vw,36px);margin:2rem auto;max-width:680px}.music-offer button{background:#033BF1;color:white;border:0;padding:14px 24px;cursor:pointer}.music-chapter{text-align:left;max-width:680px;margin:2rem auto;padding:1.5rem;border-top:2px solid #FFBC00}.music-chapter h3{color:#280137}.music-chapter .album-tracks{margin:1rem 0;max-width:none;padding-left:1.5rem}.album-tracks small{display:block;color:#555;margin-top:.3rem}.music-cover-note{color:#555}
 .track-media{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}.track-media img{width:76px;height:76px;object-fit:cover;border-radius:6px}.album-cover{display:block;width:min(100%,420px);height:auto;margin:1.5rem auto;border-radius:8px}.track-media audio{max-width:100%}.music-story [hidden]{display:none!important}
-@media(max-width:600px){#aura-launch{position:static!important;display:block;margin:1rem auto;max-width:90%;transform:none!important} .track-media{grid-template-columns:1fr;gap:8px}.track-media img{width:100px;height:100px}.music-chapter{padding:1rem}.track-media audio{width:100%;min-width:0}}
+@media(max-width:600px){.track-media{grid-template-columns:1fr;gap:8px}.track-media img{width:100px;height:100px}.music-chapter{padding:1rem}.track-media audio{width:100%;min-width:0}}
 </style>
-</head>
+<link rel="stylesheet" href="/cousin.css?v=20261219"><script defer src="/cousin.js?v=20261219" data-mode="public"></script></head>
 <body>
 <div class="topbar">
 An Elevated Lifestyle. A Built Different Legacy.
@@ -47,23 +47,7 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 <small>Copyright 2026 Classiiee Cookiiee.</small>
 </footer>
 
-<button id="aura-launch" onclick="openAura()" aria-label="Open AURA chat">
-Chat with AURA
-</button>
 
-<div id="aura" hidden>
-<div class="chathead">
-<strong>AURA | Customer Concierge</strong>
-<button onclick="closeAura()" aria-label="Close chat">&times;</button>
-</div>
-<div id="messages" aria-live="polite">
-<p><strong>AURA:</strong> Welcome to Classiiee Cookiiee. Ask me about products, prices, or how to get help.</p>
-</div>
-<form class="chatform" onsubmit="sendMessage(event)">
-<input id="message" placeholder="Ask AURA..." aria-label="Your message" autocomplete="off" maxlength="500" required>
-<button type="submit">Send</button>
-</form>
-</div>
 
 
 <script>

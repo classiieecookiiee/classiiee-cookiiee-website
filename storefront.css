@@ -33,15 +33,7 @@ section{padding:40px 22px;max-width:1250px;margin:auto}
 .card p{line-height:1.5}
 .center{text-align:center}
 footer{background:var(--purple);color:white;text-align:center;padding:35px 20px;line-height:1.7}
-#aura-launch{position:fixed;bottom:20px;right:20px;background:var(--purple);border:2px solid var(--gold);z-index:20}
-#aura{position:fixed;bottom:85px;right:15px;width:min(340px,calc(100vw - 30px));background:white;border:1px solid var(--gold);border-radius:15px;box-shadow:0 10px 40px #0003;overflow:hidden;z-index:30}
 [hidden]{display:none!important}
-.chathead{background:var(--purple);color:white;padding:15px;display:flex;align-items:center;justify-content:space-between}
-.chathead button{background:transparent;border:0;padding:5px 12px;font-size:22px}
-#messages{height:200px;overflow:auto;padding:15px;font-size:14px;line-height:1.5}
-.chatform{display:flex;padding:10px;gap:5px}
-.chatform input{width:100%;min-width:0;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:16px}
-.chatform button{padding:10px}
 @media(max-width:700px){
 .featured{grid-template-columns:1fr}
 .collections{grid-template-columns:repeat(2,1fr)}
@@ -56,17 +48,3 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em
 
 .catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:18px}
 
-.aura-support {
-  margin: 0;
-  padding: .65rem 1rem;
-  background: #fff;
-  text-align: center;
-}
-
-.aura-support a,
-#messages a {
-  color: #280137;
-  text-decoration: underline;
-}
-
-@media(max-width:700px){#aura-launch{font-size:12px;padding:8px 12px;min-height:44px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:24px}#aura{bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
