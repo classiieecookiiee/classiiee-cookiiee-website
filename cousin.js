@@ -21,11 +21,38 @@ const products=[
 ];
 const priceSummary="Ebooks are $199 each; manuals are $299 each; the Ultimate Vendors Guide is $399; the Business Toolkit is $99; albums are $49. Matching companion workbooks are included with ebooks and manuals; they are not sold separately. No automatic discounts apply.";
 const reply=(text,href=null,label=null)=>({text,href,label});
+function complimentReply(part){
+ const line=part.replace(/[^a-z0-9' ]/g," ").trim().replace(/\s+/g," ")
+   .replace(/^(?:(?:hi|hey|hello|thanks|thank you|cousin|wow|omg|just wanted to say|i just wanted to say) )+/,"")
+   .replace(/(?: (?:cousin|thanks|thank you|so much|a lot|ever|today))+$/,"")
+   .replace(/\b(?:really|so|very|absolutely|super|truly|just|incredibly) /g,"");
+ if(/^(?:(?:you(?:'re| are| re|re| were|'ve been| have been)|ur|u r|this is|that was) )?(?:amazing|awesome|wonderful|sweet|kind|helpful|fantastic|incredible|great|excellent|beautiful|the best|a lifesaver|a blessing|a gem|good at (?:this|your job))$/.test(line)
+   || /^(?:you (?:rock|are doing a great job|did a good job|are such a blessing|deserve a compliment|helped me|made my day|are appreciated|did (?:a )?(?:great|amazing)(?: job)?)|(?:i |we )?(?:love|appreciate) (?:you|your help|your kindness|your service|your energy|your personality)|(?:good|great|amazing|excellent|nice) (?:job|work|service|customer service)|keep up the (?:good|great) work|best (?:assistant|customer service))$/.test(line))
+   return "Aw, thank you, Cousin! I appreciate you taking the time to say that. 💜";
+ if(/^(?:(?:i |we )?(?:love|like|adore) (?:your |the |this |my )?(?:site|website|music|album|songs?|brand|products?|manuals?|ebooks?|roots (?:and )?royalty|classiiee cookiiee|customer service)|(?:your |the |this )?(?:site|website|music|album|songs?|brand|products?|manuals?|ebooks?|customer service) (?:looks?|is|are|sounds?) (?:beautiful|amazing|great|gorgeous|awesome|excellent|good))$/.test(line))
+   return "Thank you, Cousin! It means a lot to hear what you love about Classiiee Cookiiee. 💜";
+}
+
 function answerQuestion(message,mode="public",state=null,now=Date.now()){
+ const parts=message.toLowerCase().replace(/’/g,"'").replace(/\broots and royalty\b/g,"roots & royalty").split(/(?:[!.,;\n]+|[—–]|\s+(?:but|and)\s+|\s+(?=(?:how much|where can|can you|when does)\b))/).map(s=>s.trim()).filter(Boolean);
+ let thanks;
+ const remaining=parts.filter(part=>{
+   if(part.includes("?"))return true;
+   const praise=complimentReply(part.replace(/^(?:but|and)\s+/,""));
+   if(!praise)return true;
+   thanks=thanks||praise;
+   return false;
+ });
+ if(!thanks)return answerRequest(message,mode,state,now);
+ const request=remaining.filter(s=>!/^(?:hi|hey|hello|thanks|thank you|cousin|wow|omg|[^\w?]+)$/.test(s)).join(" ");
+ return request?[reply(thanks),...answerRequest(request,mode,state,now)]:[reply(thanks)];
+}
+
+function answerRequest(message,mode="public",state=null,now=Date.now()){
  const r=routes[mode]||routes.public,q=message.toLowerCase().replace(/[’]/g,"'").trim(),answers=[];
  const help=()=>reply("For personal assistance, contact our customer care team. Please don't send passwords, payment-card details or verification codes in chat. I can't access individual orders, issue refunds, or create a support ticket here.",r.support,"Contact customer care");
  if(!q)return [reply("Ask me a question about our products, prices, launch or customer care.")];
- if(/\b(?:refunds?|returns?|chargeback|charged|receipts?|order number|existing order|where is my order|missing order|billing|payment failed|payment issue|payment problem|broken download|download issue|download problem|can't download|cannot download|failed download|human|representative|escalate|contact|support|help desk|customer care)\b/.test(q))return [help()];
+ if(/\b(?:refunds?|returns?|chargeback|charged|receipts?|order number|existing order|where is my order|missing order|billing|payment failed|payment issue|payment problem|broken download|download issue|download problem|can't download|cannot download|failed download|download failed|human|representative|escalate|contact|support|help desk|customer care)\b/.test(q))return [help()];
  if(/\b(?:licen[cs]\w*|copyright|resell|transfer|redistribute|commercial use)\b/.test(q))return [reply("I can't confirm individual licensing, redistribution or transfer rights. Contact customer care before using content outside the applicable license.",r.support,"Ask customer care")];
  if(/\b(?:opening hours|business hours|support hours|response time|when can i contact)\b/.test(q))return [reply("I don’t have confirmed current support hours or response times. Find the available contact options on our customer care page.",r.support,"Customer care")];
  if(/\b(?:privacy|data collection|personal data|data stored|save chat|save conversation|chat history|delete data)\b/.test(q))return [reply("This concierge answers from approved site information. The chat is not sent to an AI service or stored as a customer transcript by this widget. Do not enter sensitive information. For privacy or data requests, contact customer care.",r.support,"Contact customer care")];
