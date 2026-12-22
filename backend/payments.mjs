@@ -1,6 +1,6 @@
 import {quote,products} from "./catalog.mjs";
 // Sandbox only. This module has no live PayPal endpoint.
-export function sandboxReady(env){return env.APP_ENV==="preview"&&env.SANDBOX_CHECKOUT_ENABLED==="true"&&!!env.CUSTOMER_DB&&!!env.PAYPAL_SANDBOX_CLIENT_ID&&!!env.PAYPAL_SANDBOX_SECRET&&!!env.PAYPAL_SANDBOX_MERCHANT_ID&&!!env.APP_ORIGIN;}
+export function sandboxReady(env){return env.APP_ENV==="preview"&&env.CHECKOUT_ENABLED==="false"&&env.SANDBOX_CHECKOUT_ENABLED==="true"&&!!env.CUSTOMER_DB&&!!env.PAYPAL_SANDBOX_CLIENT_ID&&!!env.PAYPAL_SANDBOX_SECRET&&!!env.PAYPAL_SANDBOX_MERCHANT_ID&&!!env.APP_ORIGIN;}
 const base="https://api-m.sandbox.paypal.com",money=n=>(n/100).toFixed(2);
 async function call(env,path,body,id){
  const r=await fetch(base+"/v1/oauth2/token",{method:"POST",headers:{"Authorization":"Basic "+btoa(env.PAYPAL_SANDBOX_CLIENT_ID+":"+env.PAYPAL_SANDBOX_SECRET),"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=client_credentials"});
