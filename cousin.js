@@ -6,20 +6,20 @@ const routes={
  preview:{catalog:"/products/index.html",bag:"/bag.html",music:"/music.html",support:"/help.html",home:"/",vip:"https://manage.kmail-lists.com/subscriptions/subscribe?a=XEMjRK&g=WAXvhw",about:"/",shop:"/#lifestyle",account:"/account.html",library:"/library.html"}
 };
 const products=[
- [/\b(?:vendors?|suppliers?|sourcing|wholesale)\b/,"Ultimate Vendors Guide",399,"Learn supplier sourcing, vendor due diligence and wholesale planning.","vendors","#guide"],
+ [/\b(?:vendors?|suppliers?|sourcing|wholesale)\b/,"Ultimate Global Black-Owned Vendors Guide",399,"Learn supplier sourcing, vendor due diligence and wholesale planning.","vendors","#guide"],
  [/\b(?:real estate|own the ground|property)\b/,"Own the Ground — Real Estate",299,"Compare real estate markets and explore ownership and development.","real-estate","#real-estate"],
  [/\b(?:finance|investment|wealth management)\b/,"Finance, Investment & Wealth Management",299,"Explore financial planning, investment evaluation and capital allocation.","finance","#finance"],
  [/\b(?:manifest different|law of attraction|manifestation)\b/,"Manifest Different",199,"Turn goals into intentional habits and disciplined action.","manifest-different","#ebooks"],
  [/\b(?:business toolkit|ownership structures toolkit|business ownership structures toolkit)\b/,"Business Ownership Structures Toolkit",99,"A separately sold resource for business ownership planning and reusable templates.","business-toolkit","#business-toolkit"],
  [/\b(?:ownership structures(?: guide)?|business structures|entity comparison)\b/,"Business Ownership Structures Guide",199,"Compare ownership structures, liability and continuity considerations.","ownership-structures","#ebooks"],
  [/\b(?:millionaire by design|millionaire)\b/,"Millionaire by Design",199,"Learn about building profitable businesses and managing income for lasting wealth.","millionaire-by-design","#ebooks"],
- [/\b(?:contract(?:s|ing)?|infrastructure|construction)\b/,"Build the Company That Wins the Contracts",299,"Explore contracting opportunities and business preparation.","contracts",null],
- [/\b(?:health ?care|healthcare blueprint)\b/,"Health Care Blueprint",299,"Explore healthcare entrepreneurship and ownership pathways.","healthcare",null],
- [/\b(?:counsel empire|legal sector|corporate governance)\b/,"The Counsel Empire",299,"Explore law-sector business planning and corporate governance.","counsel",null],
- [/\b(?:tech empire|technology|software ownership|cybersecurity)\b/,"The Tech Empire",299,"Explore technology entrepreneurship and software ownership.","tech",null],
+ [/\b(?:contract(?:s|ing)?|infrastructure|construction)\b/,"Build the Company That Wins the Contracts",299,"Explore contracting opportunities and business preparation.","contracts","#contracts"],
+ [/\b(?:health ?care|healthcare blueprint)\b/,"Health Care Blueprint",299,"Explore healthcare entrepreneurship and ownership pathways.","healthcare","#healthcare"],
+ [/\b(?:counsel empire|legal sector|corporate governance)\b/,"The Counsel Empire",299,"Explore law-sector business planning and corporate governance.","counsel","#counsel"],
+ [/\b(?:tech empire|technology|software ownership|cybersecurity)\b/,"The Tech Empire",299,"Explore technology entrepreneurship and software ownership.","tech","#tech"],
  [/\b(?:roots\s*(?:&|and)\s*royalty|album|music|tracklist|songs?|chorus|listen)\b/,"Roots & Royalty",49,"Discover music celebrating faith, culture, confidence and legacy. Visit the music page for available previews.","roots-royalty-album","music"]
 ];
-const priceSummary="Ebooks are $199 each; manuals are $299 each; the Ultimate Vendors Guide is $399; the Business Toolkit is $99; albums are $49. Matching companion workbooks are included with ebooks and manuals; they are not sold separately. No automatic discounts apply.";
+const priceSummary="Ebooks are $199 each; manuals are $299 each; the Ultimate Vendors Guide is $399; the Business Toolkit is $99; albums are $49. Each ebook, manual and Vendors Guide includes one complete matching companion workbook PDF at no additional charge; no separate quarterly attachments. No automatic discounts apply.";
 const reply=(text,href=null,label=null)=>({text,href,label});
 function answerQuestion(message,mode="public",state=null,now=Date.now()){
  const r=routes[mode]||routes.public,q=message.toLowerCase().replace(/[’]/g,"'").trim(),answers=[];
@@ -51,7 +51,7 @@ function answerQuestion(message,mode="public",state=null,now=Date.now()){
    const album=id==="roots-royalty-album",toolkit=id==="business-toolkit";
    const href=album?r.music:mode==="preview"?"/products/"+id+".html":anchor?r.catalog+anchor:r.catalog;
    let words=title+" is $"+price+". "+description;
-   if(!album&&!toolkit)words+=" Its matching companion workbook is included.";
+   if(!album&&!toolkit)words+=" One complete matching companion workbook PDF is included at no additional charge.";
    if(mode==="public"&&!anchor)words+=" This is planned for the wider education collection; it is not yet listed in the public catalog.";
    answers.push(reply(words,href,album?"Explore music":"View education collection"));
  }

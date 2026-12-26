@@ -1,13 +1,13 @@
 
 const cartKey = "cc-demo-vendor-guide";
 const albumKey = "cc-roots-royalty-album";
-const additionalProducts = [["cc-real-estate","Own the Ground",29900],["cc-finance","Finance, Investment & Wealth Management",29900],["cc-manifest","Manifest Different",19900],["cc-ownership","The Business Ownership Structures Guide",19900],["cc-millionaire","Millionaire by Design",19900],["cc-business-toolkit","Business Ownership Structures Toolkit",9900]];
+const additionalProducts = [["cc-real-estate","Own the Ground",29900],["cc-finance","Finance, Investment & Wealth Management",29900],["cc-contracts","Build the Company That Wins the Contracts",29900],["cc-healthcare","Health Care Blueprint",29900],["cc-counsel","The Counsel Empire",29900],["cc-tech","The Tech Empire",29900],["cc-manifest","Manifest Different",19900],["cc-ownership","The Business Ownership Structures Guide",19900],["cc-millionaire","Millionaire by Design",19900],["cc-business-toolkit","Business Ownership Structures Toolkit",9900]];
 function renderCart() {
   sessionStorage.removeItem("cc-demo-worksheet-bundle");
   sessionStorage.removeItem("cc-demo-bundle-selection");
   const items = [];
   if (sessionStorage.getItem(albumKey) === "1") items.push({label: "Roots & Royalty · Full digital album", cents: 4900});
-  if (sessionStorage.getItem(cartKey) === "1") items.push({label: "Ultimate Vendor Master Guide", cents: 39900});
+  if (sessionStorage.getItem(cartKey) === "1") items.push({label: "Ultimate Global Black-Owned Vendors Guide", cents: 39900});
   for (const [key,label,cents] of additionalProducts) if (sessionStorage.getItem(key) === "1") items.push({label,cents});
   document.getElementById("count").textContent = String(items.length);
   const cartText = document.getElementById("cartText");
