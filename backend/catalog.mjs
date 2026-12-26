@@ -83,11 +83,8 @@ export const products=[
     "category": "education",
     "ready": true,
     "files": [
-      "Manuals/Ultimate_Vendors_Guide_Clickable_Shop_Links.pdf",
-      "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q1.pdf",
-      "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q2.pdf",
-      "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q3.pdf",
-      "Workbooks/Ultimate_Vendors_Guide_Worksheets_Q4.pdf"
+      "Manuals/Ultimate-Global-Black-Owned-Vendors-Guide.pdf",
+      "Workbooks/Ultimate_Global_Black_Owned_Vendors_Companion_Workbook.pdf"
     ]
   },
   {
@@ -98,10 +95,7 @@ export const products=[
     "ready": true,
     "files": [
       "Manuals/The Counsel Empire.pdf",
-      "Workbooks/Counsel_Empire_Workbook_Q1.pdf",
-      "Workbooks/Counsel_Empire_Workbook_Q2.pdf",
-      "Workbooks/Counsel_Empire_Workbook_Q3.pdf",
-      "Workbooks/Counsel_Empire_Workbook_Q4.pdf"
+      "Workbooks/Counsel Empire.pdf"
     ]
   },
   {
@@ -112,10 +106,7 @@ export const products=[
     "ready": true,
     "files": [
       "Manuals/The Tech Empire.pdf",
-      "Workbooks/Tech_Empire_Workbook_Q1.pdf",
-      "Workbooks/Tech_Empire_Workbook_Q2.pdf",
-      "Workbooks/Tech_Empire_Workbook_Q3.pdf",
-      "Workbooks/Tech_Empire_Workbook_Q4.pdf"
+      "Workbooks/Tech Empire.pdf"
     ]
   },
   {

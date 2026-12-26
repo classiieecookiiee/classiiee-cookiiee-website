@@ -19,7 +19,7 @@ const products=[
  [/\b(?:tech empire|technology|software ownership|cybersecurity)\b/,"The Tech Empire",299,"Explore technology entrepreneurship and software ownership.","tech",null],
  [/\b(?:roots\s*(?:&|and)\s*royalty|album|music|tracklist|songs?|chorus|listen)\b/,"Roots & Royalty",49,"Discover music celebrating faith, culture, confidence and legacy. Visit the music page for available previews.","roots-royalty-album","music"]
 ];
-const priceSummary="Ebooks are $199 each; manuals are $299 each; the Ultimate Vendors Guide is $399; the Business Toolkit is $99; albums are $49. Matching companion workbooks are included with ebooks and manuals; they are not sold separately. No automatic discounts apply.";
+const priceSummary="Ebooks are $199 each; manuals are $299 each; the Ultimate Vendors Guide is $399; the Business Toolkit is $99; albums are $49. Each ebook, manual and the Vendors Guide includes one complete matching companion workbook PDF; workbooks are not sold separately. No automatic discounts apply.";
 const reply=(text,href=null,label=null)=>({text,href,label});
 function complimentReply(part){
  const line=part.replace(/[^a-z0-9' ]/g," ").trim().replace(/\s+/g," ")
@@ -78,7 +78,7 @@ function answerRequest(message,mode="public",state=null,now=Date.now()){
    const album=id==="roots-royalty-album",toolkit=id==="business-toolkit";
    const href=album?r.music:mode==="preview"?"/products/"+id+".html":anchor?r.catalog+anchor:r.catalog;
    let words=title+" is $"+price+". "+description;
-   if(!album&&!toolkit)words+=" Its matching companion workbook is included.";
+   if(!album&&!toolkit)words+=" One complete matching companion workbook PDF is included.";
    if(mode==="public"&&!anchor)words+=" This is planned for the wider education collection; it is not yet listed in the public catalog.";
    answers.push(reply(words,href,album?"Explore music":"View education collection"));
  }

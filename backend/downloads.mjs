@@ -8,7 +8,7 @@ export function deliveryMode(env,now=Date.now()){
 export function downloadList(id,mode){
  const p=products.find(x=>x.id===id&&x.ready);
  if(!p||!mode)return [];
- return p.files.map((key,i)=>({label:key.split("/").pop().replace(/\.(pdf|zip)$/i,"").replace(/_/g," "),url:"/api/download/"+p.id+"/"+i}));
+ return p.files.map((key,i)=>({label:p.category==="education"&&p.files.length===2&&i===1?p.title+" — Companion Workbook":key.split("/").pop().replace(/\.(pdf|zip)$/i,"").replace(/_/g," "),url:"/api/download/"+p.id+"/"+i}));
 }
 export async function deliver({env,user,id,index,mode,json}){
  if(!mode)return json({error:"Downloads are locked."},503);

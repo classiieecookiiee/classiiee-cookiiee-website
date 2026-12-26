@@ -15,13 +15,13 @@
     "id": "ownership-structures",
     "title": "Business Ownership Structures Guide",
     "priceCents": 19900,
-    "ready": false
+    "ready": true
   },
   {
     "id": "finance",
     "title": "Finance, Investment & Management",
     "priceCents": 29900,
-    "ready": false
+    "ready": true
   },
   {
     "id": "contracts",
