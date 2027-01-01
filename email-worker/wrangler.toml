@@ -1,0 +1,13 @@
+name = "classiiee-music-email"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Run 10 minutes before the 12:00 PM Arizona send (19:00 UTC).
+[triggers]
+crons = ["50 18 * * *"]
+
+[vars]
+KLAVIYO_LIST_ID = "WAXvhw"
+FROM_EMAIL = "concierge@classiieecookiiee.com"
+FROM_NAME = "Classiiee Cookiiee"
+SEND_ENABLED = "false"
