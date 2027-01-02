@@ -6,7 +6,7 @@ function renderCart() {
   sessionStorage.removeItem("cc-demo-worksheet-bundle");
   sessionStorage.removeItem("cc-demo-bundle-selection");
   const items = [];
-  if (sessionStorage.getItem(albumKey) === "1") items.push({label: "Roots & Royalty · Full digital album", cents: 4900});
+  if (sessionStorage.getItem(albumKey) === "1") items.push({label: "Roots & Royalty · Full digital album", cents: 4999});
   if (sessionStorage.getItem(cartKey) === "1") items.push({label: "Ultimate Global Black-Owned Vendors Guide", cents: 39900});
   for (const [key,label,cents] of additionalProducts) if (sessionStorage.getItem(key) === "1") items.push({label,cents});
   document.getElementById("count").textContent = String(items.length);
