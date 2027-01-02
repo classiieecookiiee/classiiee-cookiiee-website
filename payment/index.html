@@ -46,7 +46,9 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 </dl>
 <a href="/cart/">Edit your Royal Bag</a>
 <h2>Payment method</h2>
-<p>PayPal checkout opens after payment setup and testing. This preview shows your order estimate.</p>
+<p id="payment-message" role="status">Checkout is being prepared. No payment will be taken while it is unavailable.</p>
+<div id="album-paypal" hidden></div>
+<p id="album-delivery" hidden>Thank you for your purchase. <a id="album-download" href="#" rel="nofollow">Download your full album ZIP</a>. Please save your album now; email delivery is being prepared separately.</p>
 </div>
 </section>
 </main>
@@ -61,5 +63,6 @@ LUXURY BOUTIQUE &amp; BUSINESS RESOURCES
 
 
 
+<script defer src="/payment/album-checkout.js"></script>
 </body>
 </html>
